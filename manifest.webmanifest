@@ -23,7 +23,7 @@
       "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
-      "name": "Wallet & Rewards",
+      "name": "Wallet",
       "short_name": "Wallet",
       "url": "/#wallet",
       "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
