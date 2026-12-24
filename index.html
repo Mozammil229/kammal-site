@@ -42,7 +42,19 @@
     <link rel="modulepreload" crossorigin href="/assets/ui-sdk-B7KGh8Xs.js">
     <link rel="modulepreload" crossorigin href="/assets/liquid-glass-DIR3dtyV.js">
     <link rel="stylesheet" crossorigin href="/assets/main-Det4s06l.css">
-  </head>
+  <style id="kamaal-sweep-all">
+/* Sweep effect sab jagah (user order 2026-12-24): halki sheen lehar buttons/cards par */
+button,[role="button"],.lq-button,.ios-glass-card,.crystal-glass{position:relative;overflow:hidden}
+button::after,[role="button"]::after,.lq-button::after,.ios-glass-card::after,.crystal-glass::after{
+content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;
+background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.20) 50%,transparent 58%);
+transform:translateX(-130%) skewX(-12deg);animation:kamaal-sweep-all 4.8s ease-in-out infinite}
+.ios-glass-card::after,.crystal-glass::after{background:linear-gradient(105deg,transparent 44%,rgba(255,255,255,.13) 50%,transparent 56%);animation-duration:6.5s}
+button:nth-of-type(2n)::after{animation-delay:1.2s}button:nth-of-type(3n)::after{animation-delay:2.4s}
+.ios-glass-card:nth-of-type(2n)::after,.crystal-glass:nth-of-type(2n)::after{animation-delay:2s}
+@keyframes kamaal-sweep-all{0%{transform:translateX(-130%) skewX(-12deg)}18%,100%{transform:translateX(130%) skewX(-12deg)}}
+@media (prefers-reduced-motion:reduce){button::after,[role="button"]::after,.lq-button::after,.ios-glass-card::after,.crystal-glass::after{animation:none!important;display:none!important}}
+</style></head>
   <body>
     <div id="root"></div>
   </body>
