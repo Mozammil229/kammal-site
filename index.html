@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-liquid-scheme="dark" class="dark">
+<html lang="en" data-theme="light" data-liquid-scheme="light" data-experience="pro">
   <head>
     <meta charset="UTF-8" />
     <meta
@@ -11,7 +11,7 @@
       name="description"
       content="Kamaal Patcher OS — Fast on-device video preparation ready for TikTok and social media, TikTok profile checker, credits & QR referral studio."
     />
-    <meta name="theme-color" content="#0D0E12" />
+    <meta name="theme-color" content="#eceef2" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Kamaal" />
@@ -22,7 +22,8 @@
     <link rel="manifest" href="/manifest.webmanifest" />
     <script>
       (function () {
-        var scheme = 'dark';
+        var scheme = 'light';
+        var experience = 'pro';
         try {
           var raw = localStorage.getItem('kamaal_v2_prefs');
           if (raw) {
@@ -30,18 +31,22 @@
             if (parsed && (parsed.theme === 'light' || parsed.theme === 'dark')) {
               scheme = parsed.theme;
             }
+            if (parsed && (parsed.experienceMode === 'pro' || parsed.experienceMode === 'free')) {
+              experience = parsed.experienceMode;
+            }
           }
         } catch (e) {}
         document.documentElement.dataset.theme = scheme;
         document.documentElement.dataset.liquidScheme = scheme;
         document.documentElement.classList.toggle('dark', scheme === 'dark');
+        document.documentElement.dataset.experience = experience;
       })();
     </script>
-    <script type="module" crossorigin src="/assets/main-swarm26.js"></script>
+    <script type="module" crossorigin src="/assets/main-lightpro26.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/react-vendor-CjtBaOAA.js">
     <link rel="modulepreload" crossorigin href="/assets/ui-sdk-B7KGh8Xs.js">
     <link rel="modulepreload" crossorigin href="/assets/liquid-glass-swarm26.js">
-    <link rel="stylesheet" crossorigin href="/assets/main-swarm26.css">
+    <link rel="stylesheet" crossorigin href="/assets/main-lightpro26.css">
   <style id="kamaal-sweep-all">
 /* Sweep effect sab jagah (user order 2026-12-24): halki sheen lehar buttons/cards par */
 button,[role="button"],.lq-button,.ios-glass-card,.crystal-glass{position:relative;overflow:hidden}
