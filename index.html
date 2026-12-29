@@ -60,7 +60,76 @@ button:nth-of-type(2n)::after{animation-delay:1.2s}button:nth-of-type(3n)::after
 @keyframes kamaal-sweep-all{0%{transform:translateX(-130%) skewX(-12deg)}18%,100%{transform:translateX(130%) skewX(-12deg)}}
 nav button::after,nav [role="radio"]::after{display:none!important;animation:none!important}
 @media (prefers-reduced-motion:reduce){button::after,[role="button"]::after,.lq-button::after,.ios-glass-card::after,.crystal-glass::after{animation:none!important;display:none!important}}
-</style></head>
+</style><style id="kamaal-premium29">
+/* Premium layer 2026-12-29 (user order: library mein se jo acha lage wo lagao).
+   Sirf visual/motion layer hai: methods, credits, backend, bundle bilkul nahi badle.
+   Effects: edge highlight, glass depth, button spring press, card entrance stagger,
+   progress glow, dialog entrance, focus ring, input glow, nav transition, selection. */
+:root{--kp-accent:#0891b2;--kp-accent-soft:rgba(8,145,178,.35);--kp-spring:cubic-bezier(.34,1.56,.64,1)}
+::selection{background:rgba(8,145,178,.28)}
+/* Edge highlight + layered depth on glass cards */
+.ios-glass-card,.crystal-glass{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(15,23,42,.05),
+    0 1px 2px rgba(15,23,42,.05),0 10px 28px -12px rgba(15,23,42,.22);
+  transition:transform .35s var(--kp-spring),box-shadow .35s ease;
+  animation:kp-card-in .55s var(--kp-spring) both}
+.dark .ios-glass-card,.dark .crystal-glass{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(0,0,0,.35),
+    0 1px 2px rgba(0,0,0,.4),0 14px 32px -12px rgba(0,0,0,.55)}
+.ios-glass-card:nth-of-type(2n),.crystal-glass:nth-of-type(2n){animation-delay:.05s}
+.ios-glass-card:nth-of-type(3n),.crystal-glass:nth-of-type(3n){animation-delay:.1s}
+.ios-glass-card:nth-of-type(4n),.crystal-glass:nth-of-type(4n){animation-delay:.15s}
+@keyframes kp-card-in{from{opacity:0;transform:translateY(10px) scale(.99)}to{opacity:1;transform:none}}
+@media(hover:hover) and (pointer:fine){
+  .ios-glass-card--interactive:hover,.crystal-glass:hover{transform:translateY(-2px);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 2px 4px rgba(15,23,42,.06),0 18px 36px -14px rgba(15,23,42,.3)}
+}
+/* Button spring press feedback (ripple wapas nahi, sirf scale) */
+button,[role="button"],.lq-button{transition:transform .18s var(--kp-spring),box-shadow .25s ease,opacity .2s ease}
+button:active,[role="button"]:active,.lq-button:active{transform:scale(.965)}
+button:disabled:active{transform:none}
+/* Nav / tab smooth transition */
+nav button,nav [role="radio"],[role="tab"]{transition:transform .25s var(--kp-spring),opacity .25s ease,color .25s ease,background-color .25s ease}
+nav button:active,[role="tab"]:active{transform:scale(.94)}
+/* Progress glow + smooth fill */
+[role="progressbar"]{overflow:hidden;border-radius:999px}
+[role="progressbar"]>*{transition:width .35s ease;box-shadow:0 0 12px var(--kp-accent-soft)}
+/* Dialog / sheet entrance */
+[role="dialog"]{animation:kp-dialog-in .38s var(--kp-spring) both}
+@keyframes kp-dialog-in{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+/* Focus ring + input glow (accessibility) */
+:focus-visible{outline:2px solid var(--kp-accent);outline-offset:2px;border-radius:6px}
+input,textarea,select{transition:box-shadow .25s ease,border-color .25s ease}
+input:focus,textarea:focus,select:focus{box-shadow:0 0 0 3px rgba(8,145,178,.18)}
+/* Header glass depth */
+header{box-shadow:0 1px 0 rgba(15,23,42,.05),0 8px 24px -16px rgba(15,23,42,.25)}
+/* Desktop scrollbar polish */
+@media(hover:hover){::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:rgba(100,116,139,.4);border-radius:999px;border:2px solid transparent;background-clip:content-box}
+::-webkit-scrollbar-track{background:transparent}}
+@media (prefers-reduced-motion:reduce){
+  .ios-glass-card,.crystal-glass,[role="dialog"]{animation:none!important}
+  button,[role="button"],.lq-button,nav button,[role="tab"],[role="progressbar"]>*{transition:none!important}
+  button:active,[role="button"]:active,nav button:active{transform:none!important}}
+/* Asal panels (bg-panel) par bhi wahi depth + entrance */
+.bg-panel{box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 1px 2px rgba(15,23,42,.05),0 12px 30px -14px rgba(15,23,42,.25);
+  animation:kp-card-in .55s var(--kp-spring) both}
+.dark .bg-panel{box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 1px 2px rgba(0,0,0,.4),0 16px 34px -14px rgba(0,0,0,.6)}
+@media (prefers-reduced-motion:reduce){.bg-panel{animation:none!important}}
+</style>
+<script id="kamaal-premium29-haptic">
+/* Halki haptic confirmation button press par (library: haptic engineering).
+   Sirf jahan device support kare, koi kaam nahi badalta. */
+(function(){try{
+  if(!('vibrate' in navigator))return;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  document.addEventListener('click',function(e){
+    var t=e.target&&e.target.closest?e.target.closest('button,[role="button"],[role="tab"]'):null;
+    if(t&&!t.disabled){try{navigator.vibrate(8)}catch(_){}}
+  },{passive:true,capture:true});
+}catch(_){}})();
+</script>
+</head>
   <body>
     <div id="root"></div>
   </body>
