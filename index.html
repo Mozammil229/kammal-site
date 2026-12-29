@@ -42,7 +42,7 @@
         document.documentElement.dataset.experience = experience;
       })();
     </script>
-    <script type="module" crossorigin src="/assets/main-methodfix28.js"></script>
+    <script type="module" crossorigin src="/assets/main-tiers29.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/react-vendor-CjtBaOAA.js">
     <link rel="modulepreload" crossorigin href="/assets/ui-sdk-B7KGh8Xs.js">
     <link rel="modulepreload" crossorigin href="/assets/liquid-glass-badge26.js">
@@ -52,81 +52,160 @@
 button,[role="button"],.lq-button,.ios-glass-card,.crystal-glass{position:relative;overflow:hidden}
 button::after,[role="button"]::after,.lq-button::after,.ios-glass-card::after,.crystal-glass::after{
 content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;
-background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.20) 50%,transparent 58%);
+background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.38) 50%,transparent 58%);
 transform:translateX(-130%) skewX(-12deg);animation:kamaal-sweep-all 4.8s ease-in-out infinite}
-.ios-glass-card::after,.crystal-glass::after{background:linear-gradient(105deg,transparent 44%,rgba(255,255,255,.13) 50%,transparent 56%);animation-duration:6.5s}
+.ios-glass-card::after,.crystal-glass::after{background:linear-gradient(105deg,transparent 44%,rgba(255,255,255,.24) 50%,transparent 56%);animation-duration:6.5s}
 button:nth-of-type(2n)::after{animation-delay:1.2s}button:nth-of-type(3n)::after{animation-delay:2.4s}
 .ios-glass-card:nth-of-type(2n)::after,.crystal-glass:nth-of-type(2n)::after{animation-delay:2s}
 @keyframes kamaal-sweep-all{0%{transform:translateX(-130%) skewX(-12deg)}18%,100%{transform:translateX(130%) skewX(-12deg)}}
 nav button::after,nav [role="radio"]::after{display:none!important;animation:none!important}
 @media (prefers-reduced-motion:reduce){button::after,[role="button"]::after,.lq-button::after,.ios-glass-card::after,.crystal-glass::after{animation:none!important;display:none!important}}
 </style><style id="kamaal-premium29">
-/* Premium layer 2026-12-29 (user order: library mein se jo acha lage wo lagao).
-   Sirf visual/motion layer hai: methods, credits, backend, bundle bilkul nahi badle.
-   Effects: edge highlight, glass depth, button spring press, card entrance stagger,
-   progress glow, dialog entrance, focus ring, input glow, nav transition, selection. */
-:root{--kp-accent:#0891b2;--kp-accent-soft:rgba(8,145,178,.35);--kp-spring:cubic-bezier(.34,1.56,.64,1)}
-::selection{background:rgba(8,145,178,.28)}
-/* Edge highlight + layered depth on glass cards */
-.ios-glass-card,.crystal-glass{
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(15,23,42,.05),
-    0 1px 2px rgba(15,23,42,.05),0 10px 28px -12px rgba(15,23,42,.22);
-  transition:transform .35s var(--kp-spring),box-shadow .35s ease;
-  animation:kp-card-in .55s var(--kp-spring) both}
-.dark .ios-glass-card,.dark .crystal-glass{
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(0,0,0,.35),
-    0 1px 2px rgba(0,0,0,.4),0 14px 32px -12px rgba(0,0,0,.55)}
-.ios-glass-card:nth-of-type(2n),.crystal-glass:nth-of-type(2n){animation-delay:.05s}
-.ios-glass-card:nth-of-type(3n),.crystal-glass:nth-of-type(3n){animation-delay:.1s}
-.ios-glass-card:nth-of-type(4n),.crystal-glass:nth-of-type(4n){animation-delay:.15s}
-@keyframes kp-card-in{from{opacity:0;transform:translateY(10px) scale(.99)}to{opacity:1;transform:none}}
+/* Premium motion nizam 2026-12-29 (Mozammil: library jo website par use ho sakti
+   hai sab add karo, farq saaf dikhna chahiye). Kamaal pehchan: Light + Pro Glass,
+   cyan/blue accent. Vidvip rang copy nahi. Reduced-motion par sab band. */
+:root{--kp-accent:#0891b2;--kp-accent2:#2563eb;--kp-violet:#7c3aed;
+--kp-spring:cubic-bezier(.34,1.56,.64,1);--kp-ease:cubic-bezier(.22,1,.36,1)}
+::selection{background:rgba(8,145,178,.30)}
+html{scroll-behavior:smooth}
+/* --- Edge glow + glass depth + animated border (cards/panels) --- */
+.ios-glass-card,.crystal-glass,.bg-panel{
+  border:1px solid rgba(8,145,178,.22)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -1px 0 rgba(15,23,42,.05),
+    0 0 0 1px rgba(8,145,178,.06),0 2px 4px rgba(15,23,42,.06),
+    0 16px 36px -14px rgba(8,145,178,.35),0 10px 28px -12px rgba(15,23,42,.22);
+  transition:transform .4s var(--kp-spring),box-shadow .4s ease,border-color .3s ease;
+  animation:kp-card-in .6s var(--kp-spring) both}
+.dark .ios-glass-card,.dark .crystal-glass,.dark .bg-panel{
+  border-color:rgba(56,189,248,.28)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(0,0,0,.4),
+    0 0 18px -4px rgba(8,145,178,.45),0 18px 38px -14px rgba(0,0,0,.65)}
+@keyframes kp-card-in{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+.ios-glass-card:nth-of-type(2n),.crystal-glass:nth-of-type(2n),.bg-panel:nth-of-type(2n){animation-delay:.06s}
+.ios-glass-card:nth-of-type(3n),.crystal-glass:nth-of-type(3n),.bg-panel:nth-of-type(3n){animation-delay:.12s}
+.ios-glass-card:nth-of-type(4n),.crystal-glass:nth-of-type(4n),.bg-panel:nth-of-type(4n){animation-delay:.18s}
 @media(hover:hover) and (pointer:fine){
-  .ios-glass-card--interactive:hover,.crystal-glass:hover{transform:translateY(-2px);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 2px 4px rgba(15,23,42,.06),0 18px 36px -14px rgba(15,23,42,.3)}
-}
-/* Button spring press feedback (ripple wapas nahi, sirf scale) */
-button,[role="button"],.lq-button{transition:transform .18s var(--kp-spring),box-shadow .25s ease,opacity .2s ease}
-button:active,[role="button"]:active,.lq-button:active{transform:scale(.965)}
+  .ios-glass-card:hover,.crystal-glass:hover,.bg-panel:hover{transform:translateY(-3px);
+    border-color:rgba(8,145,178,.45)!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 0 24px -6px rgba(8,145,178,.55),
+      0 22px 42px -16px rgba(15,23,42,.35)}}
+/* --- Scroll reveal (JS IntersectionObserver .kp-reveal -> .kp-in) --- */
+.kp-reveal{opacity:0;transform:translateY(26px) scale(.99);
+  transition:opacity .55s var(--kp-ease),transform .65s var(--kp-spring)}
+.kp-reveal.kp-in{opacity:1;transform:none}
+/* --- Har click spring (buttons, tabs, roles) --- */
+button,[role="button"],.lq-button,[role="tab"],[role="radio"],a{
+  transition:transform .22s var(--kp-spring),box-shadow .3s ease,opacity .2s ease,
+    background-color .25s ease,color .25s ease,border-color .25s ease}
+button:active,[role="button"]:active,.lq-button:active{transform:scale(.93)}
 button:disabled:active{transform:none}
-/* Nav / tab smooth transition */
-nav button,nav [role="radio"],[role="tab"]{transition:transform .25s var(--kp-spring),opacity .25s ease,color .25s ease,background-color .25s ease}
-nav button:active,[role="tab"]:active{transform:scale(.94)}
-/* Progress glow + smooth fill */
-[role="progressbar"]{overflow:hidden;border-radius:999px}
-[role="progressbar"]>*{transition:width .35s ease;box-shadow:0 0 12px var(--kp-accent-soft)}
-/* Dialog / sheet entrance */
-[role="dialog"]{animation:kp-dialog-in .38s var(--kp-spring) both}
-@keyframes kp-dialog-in{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
-/* Focus ring + input glow (accessibility) */
-:focus-visible{outline:2px solid var(--kp-accent);outline-offset:2px;border-radius:6px}
-input,textarea,select{transition:box-shadow .25s ease,border-color .25s ease}
-input:focus,textarea:focus,select:focus{box-shadow:0 0 0 3px rgba(8,145,178,.18)}
-/* Header glass depth */
-header{box-shadow:0 1px 0 rgba(15,23,42,.05),0 8px 24px -16px rgba(15,23,42,.25)}
-/* Desktop scrollbar polish */
+@media(hover:hover) and (pointer:fine){button:hover,[role="button"]:hover{transform:translateY(-1px)}}
+/* --- Floating nav / tab transition --- */
+nav{backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);
+  box-shadow:0 -1px 0 rgba(8,145,178,.18),0 -12px 32px -16px rgba(15,23,42,.35)}
+nav button,nav [role="radio"],[role="tab"]{transition:transform .3s var(--kp-spring),opacity .25s ease,color .25s ease,background-color .3s ease}
+nav button:active,[role="tab"]:active{transform:scale(.88)}
+nav button[aria-selected="true"],[role="tab"][aria-selected="true"]{
+  box-shadow:0 0 16px -2px rgba(8,145,178,.55);animation:kp-tab-pop .45s var(--kp-spring)}
+@keyframes kp-tab-pop{0%{transform:scale(.85)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+/* --- Page transition (JS nav click par .kp-page-in) --- */
+.kp-page-in{animation:kp-page-in .5s var(--kp-ease) both}
+@keyframes kp-page-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* --- Switch / toggle spring --- */
+[role="switch"]{transition:background-color .3s ease,box-shadow .3s ease,transform .22s var(--kp-spring)}
+[role="switch"]:active{transform:scale(.94)}
+[role="switch"][aria-checked="true"]{box-shadow:0 0 14px -2px rgba(8,145,178,.65)}
+[role="switch"]>*{transition:transform .38s var(--kp-spring)}
+/* --- Progress wave + glow --- */
+[role="progressbar"]{overflow:hidden;border-radius:999px;
+  box-shadow:inset 0 1px 3px rgba(15,23,42,.18)}
+[role="progressbar"]>*{transition:width .35s var(--kp-ease);
+  background-image:linear-gradient(110deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.45) 50%,rgba(255,255,255,0) 70%);
+  background-size:200% 100%;animation:kp-progress-wave 1.4s linear infinite;
+  box-shadow:0 0 16px rgba(8,145,178,.65)}
+@keyframes kp-progress-wave{from{background-position:180% 0}to{background-position:-80% 0}}
+/* --- Load shimmer / skeleton --- */
+[aria-busy="true"],.animate-pulse{position:relative;overflow:hidden}
+[aria-busy="true"]::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.35) 50%,transparent 60%);
+  transform:translateX(-120%);animation:kp-shimmer 1.5s ease-in-out infinite}
+@keyframes kp-shimmer{to{transform:translateX(120%)}}
+/* --- Dialog / sheet / toast spring --- */
+[role="dialog"],[data-sonner-toast]{animation:kp-dialog-in .45s var(--kp-spring) both;
+  box-shadow:0 0 0 1px rgba(8,145,178,.20),0 24px 60px -18px rgba(15,23,42,.45)}
+@keyframes kp-dialog-in{from{opacity:0;transform:translateY(26px) scale(.96)}to{opacity:1;transform:none}}
+/* --- Typography motion --- */
+h1,h2,.kamaal-title{animation:kp-title-in .7s var(--kp-ease) both}
+@keyframes kp-title-in{from{opacity:0;letter-spacing:.04em;transform:translateY(8px)}
+  to{opacity:1;letter-spacing:normal;transform:none}}
+/* --- Inputs focus glow --- */
+:focus-visible{outline:2px solid var(--kp-accent);outline-offset:2px;border-radius:8px}
+input,textarea,select{transition:box-shadow .3s ease,border-color .3s ease,transform .22s var(--kp-spring)}
+input:focus,textarea:focus,select:focus{box-shadow:0 0 0 4px rgba(8,145,178,.22),0 0 18px -4px rgba(8,145,178,.5)}
+/* --- Video preview depth --- */
+video{border-radius:18px;box-shadow:0 0 0 1px rgba(8,145,178,.25),0 18px 40px -16px rgba(15,23,42,.5);
+  transition:transform .45s var(--kp-spring),box-shadow .45s ease}
+@media(hover:hover) and (pointer:fine){video:hover{transform:scale(1.012)}}
+/* --- Header depth, scroll par shadow (JS .kp-scrolled) --- */
+header{transition:box-shadow .35s ease,background-color .35s ease;
+  box-shadow:0 1px 0 rgba(8,145,178,.14),0 10px 28px -18px rgba(15,23,42,.3)}
+header.kp-scrolled{box-shadow:0 1px 0 rgba(8,145,178,.25),0 16px 36px -16px rgba(8,145,178,.4)}
+/* --- Dropdown/menu entrance --- */
+[role="menu"],[role="listbox"]{animation:kp-dialog-in .35s var(--kp-spring) both;
+  box-shadow:0 0 0 1px rgba(8,145,178,.18),0 20px 48px -16px rgba(15,23,42,.4)}
+[role="option"],[role="menuitem"]{transition:background-color .2s ease,transform .2s var(--kp-spring)}
+[role="option"]:active,[role="menuitem"]:active{transform:scale(.97)}
 @media(hover:hover){::-webkit-scrollbar{width:10px;height:10px}
-::-webkit-scrollbar-thumb{background:rgba(100,116,139,.4);border-radius:999px;border:2px solid transparent;background-clip:content-box}
+::-webkit-scrollbar-thumb{background:rgba(8,145,178,.45);border-radius:999px;border:2px solid transparent;background-clip:content-box}
 ::-webkit-scrollbar-track{background:transparent}}
 @media (prefers-reduced-motion:reduce){
-  .ios-glass-card,.crystal-glass,[role="dialog"]{animation:none!important}
-  button,[role="button"],.lq-button,nav button,[role="tab"],[role="progressbar"]>*{transition:none!important}
-  button:active,[role="button"]:active,nav button:active{transform:none!important}}
-/* Asal panels (bg-panel) par bhi wahi depth + entrance */
-.bg-panel{box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 1px 2px rgba(15,23,42,.05),0 12px 30px -14px rgba(15,23,42,.25);
-  animation:kp-card-in .55s var(--kp-spring) both}
-.dark .bg-panel{box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 1px 2px rgba(0,0,0,.4),0 16px 34px -14px rgba(0,0,0,.6)}
-@media (prefers-reduced-motion:reduce){.bg-panel{animation:none!important}}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .kp-reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
 </style>
 <script id="kamaal-premium29-haptic">
-/* Halki haptic confirmation button press par (library: haptic engineering).
-   Sirf jahan device support kare, koi kaam nahi badalta. */
+/* Motion nizam JS: haptic, scroll reveal, page transition, header scroll shadow.
+   Sirf visual hai, kaam nahi badalta. Reduced-motion par band. */
 (function(){try{
-  if(!('vibrate' in navigator))return;
-  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  document.addEventListener('click',function(e){
-    var t=e.target&&e.target.closest?e.target.closest('button,[role="button"],[role="tab"]'):null;
-    if(t&&!t.disabled){try{navigator.vibrate(8)}catch(_){}}
-  },{passive:true,capture:true});
+  var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if('vibrate' in navigator&&!reduced){
+    document.addEventListener('click',function(e){
+      var t=e.target&&e.target.closest?e.target.closest('button,[role="button"],[role="tab"],[role="switch"]'):null;
+      if(t&&!t.disabled){try{navigator.vibrate(10)}catch(_){}}
+    },{passive:true,capture:true});
+  }
+  if(reduced)return;
+  var SEL='.ios-glass-card,.crystal-glass,.bg-panel,section,video';
+  var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){
+    es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('kp-in');io.unobserve(en.target)}})
+  },{threshold:.08,rootMargin:'0px 0px -4% 0px'}):null;
+  function arm(root){
+    if(!io||!root.querySelectorAll)return;
+    root.querySelectorAll(SEL).forEach(function(el,i){
+      if(el.classList.contains('kp-reveal')||el.classList.contains('kp-in'))return;
+      el.classList.add('kp-reveal');
+      el.style.transitionDelay=Math.min(i%6,5)*60+'ms';
+      io.observe(el);
+    });
+  }
+  function boot(){arm(document);
+    if('MutationObserver' in window){
+      var mo=new MutationObserver(function(ms){ms.forEach(function(m){
+        m.addedNodes&&m.addedNodes.forEach(function(n){if(n.nodeType===1)arm(n.parentNode||document)})})});
+      mo.observe(document.body,{childList:true,subtree:true});
+    }
+    document.addEventListener('click',function(e){
+      var t=e.target&&e.target.closest?e.target.closest('nav button,[role="tab"]'):null;
+      if(!t)return;
+      var main=document.querySelector('main')||document.getElementById('root');
+      if(main){main.classList.remove('kp-page-in');void main.offsetWidth;main.classList.add('kp-page-in')}
+    },{passive:true});
+    var onScroll=function(){
+      var hd=document.querySelector('header');
+      if(hd)hd.classList.toggle('kp-scrolled',window.scrollY>24);
+    };
+    window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 }catch(_){}})();
 </script>
 </head>
