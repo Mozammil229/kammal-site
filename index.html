@@ -208,6 +208,78 @@ header.kp-scrolled{box-shadow:0 1px 0 rgba(8,145,178,.25),0 16px 36px -16px rgba
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 }catch(_){}})();
 </script>
+<style id="kamaal-details29b">
+/* Chhoti chhoti details 2026-12-29b (Mozammil order) + header overlap fix.
+   Wajah: sticky header ka apna background nahi tha, sirf andar wala pill glass
+   tha aur doosri row (Pro Launcher / Simple-Pro) bilkul transparent thi, is
+   liye scroll par content header ke peeche se saaf dikh kar overlap lagta tha.
+   Fix: header ko solid-ish frosted backdrop + neeche hairline, taake peeche
+   wala content kabhi text ke upar na charhe. Design/tiers/credits waisay hi. */
+header{padding-bottom:.5rem;border-bottom:1px solid rgba(8,145,178,.16);
+  background:rgba(242,244,248,.97);
+  backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4)}
+.dark header{background:rgba(10,13,20,.97)}
+/* --- Numbers hamesha saaf, hilte nahi --- */
+body{font-variant-numeric:tabular-nums;text-rendering:optimizeLegibility;
+  -webkit-tap-highlight-color:transparent}
+/* --- Chhoti labels / headings polish --- */
+h1,h2,h3{letter-spacing:-.01em;text-wrap:balance}
+p{text-wrap:pretty}
+/* --- Badge polish: halki ring + saans --- */
+[class*="badge"],[class*="Badge"]{box-shadow:inset 0 0 0 1px rgba(8,145,178,.25),0 2px 8px -4px rgba(8,145,178,.5)}
+/* --- Icon alignment har button mein --- */
+button svg,[role="button"] svg,a svg{flex:none;vertical-align:-.12em}
+/* --- Inputs touch size saaf (switch/radio ka size nahi chherna) --- */
+select,input[type="text"],input[type="password"],input[type="email"],textarea{min-height:44px}
+input::placeholder,textarea::placeholder{opacity:.55}
+/* --- Dropdown: chevron ki jagah, text kata nahi --- */
+select{padding-right:2.4rem;text-overflow:ellipsis}
+/* --- Toggle knob depth --- */
+[role="switch"]>*{box-shadow:0 2px 6px rgba(15,23,42,.28),inset 0 1px 0 rgba(255,255,255,.8)}
+[role="switch"][aria-checked="false"]{box-shadow:inset 0 1px 3px rgba(15,23,42,.18)}
+/* --- Nav active chhota dot --- */
+nav button[aria-selected="true"],nav [role="radio"][aria-checked="true"]{position:relative}
+nav button[aria-selected="true"]::before,nav [role="radio"][aria-checked="true"]::before{
+  content:"";position:absolute;left:50%;bottom:3px;width:4px;height:4px;border-radius:999px;
+  background:currentColor;transform:translateX(-50%);opacity:.9}
+/* --- Card ke andar hairline divider jahan border-dashed empty area hai --- */
+[class*="border-dashed"]{border-color:rgba(8,145,178,.35)!important;
+  background-image:radial-gradient(rgba(8,145,178,.07) 1px,transparent 1px);
+  background-size:14px 14px;transition:border-color .3s ease,background-color .3s ease}
+body.kp-dragging [class*="border-dashed"]{border-color:rgba(8,145,178,.85)!important;
+  background-color:rgba(8,145,178,.08)}
+/* --- Toast success/error chhoti pehchan --- */
+[data-sonner-toast][data-type="success"]{box-shadow:inset 3px 0 0 #16a34a,0 18px 44px -16px rgba(15,23,42,.4)}
+[data-sonner-toast][data-type="error"]{box-shadow:inset 3px 0 0 #dc2626,0 18px 44px -16px rgba(15,23,42,.4)}
+/* --- Scroll progress hairline (JS width) --- */
+#kp-scroll-line{position:fixed;top:0;left:0;height:2px;width:0;z-index:60;pointer-events:none;
+  background:linear-gradient(90deg,var(--kp-accent),var(--kp-accent2));
+  box-shadow:0 0 8px rgba(8,145,178,.7);transition:width .12s linear}
+/* --- Disabled saaf, cursor sahi --- */
+button:disabled,[aria-disabled="true"]{cursor:not-allowed;filter:saturate(.55)}
+a,button,[role="button"],[role="tab"],[role="switch"],select{cursor:pointer}
+@media (prefers-reduced-motion:reduce){#kp-scroll-line{transition:none}}
+</style>
+<script id="kamaal-details29b-js">
+/* Chhoti details JS: scroll hairline + drag par dropzone glow. Sirf visual. */
+(function(){function boot(){try{
+  var line=document.createElement('div');line.id='kp-scroll-line';
+  line.setAttribute('aria-hidden','true');document.body.appendChild(line);
+  var tick=false;
+  function upd(){tick=false;var h=document.documentElement;
+    var max=h.scrollHeight-h.clientHeight;
+    line.style.width=(max>0?Math.min(100,window.scrollY/max*100):0)+'%';}
+  window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});
+  window.addEventListener('resize',upd,{passive:true});upd();
+  var depth=0;
+  document.addEventListener('dragenter',function(e){depth++;document.body.classList.add('kp-dragging')});
+  document.addEventListener('dragleave',function(e){depth=Math.max(0,depth-1);
+    if(!depth)document.body.classList.remove('kp-dragging')});
+  document.addEventListener('drop',function(){depth=0;document.body.classList.remove('kp-dragging')});
+}catch(_){}}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+})();
+</script>
 </head>
   <body>
     <div id="root"></div>
