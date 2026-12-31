@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light" data-liquid-scheme="light" data-experience="pro">
+<html lang="en" data-theme="light" data-liquid-scheme="light" data-experience="pro" data-shell="3.1.0-adaptive">
   <head>
     <meta charset="UTF-8" />
     <meta
@@ -13,6 +13,7 @@
     />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="theme-color" content="#eceef2" />
+    <meta name="kamaal-shell" content="3.1.0-adaptive" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Kamaal" />
@@ -43,54 +44,84 @@
         document.documentElement.dataset.experience = experience;
       })();
     </script>
-    <script src="/assets/kamaal-session32.js"></script>
+    <script src="/assets/kamaal-session33.js"></script>
     <script type="module" crossorigin src="/assets/main-tiers29.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/react-vendor-CjtBaOAA.js">
     <link rel="modulepreload" crossorigin href="/assets/ui-sdk-B7KGh8Xs.js">
     <link rel="modulepreload" crossorigin href="/assets/liquid-glass-badge26.js">
     <link rel="stylesheet" crossorigin href="/assets/main-lightpro26.css">
+<style id="kamaal-tokens31">
+/* Phase 1 design tokens (shell 3.1.0-adaptive, 2026-12-31): aik token
+   malik rang/radius/glass/shadow/spring/dock/safe-area ka. Light+Pro
+   Glass pehchan wahi; bundle CSS ko haath nahi laga. */
+:root{
+  --kp-accent:#0891b2;--kp-accent2:#2563eb;--kp-violet:#7c3aed;
+  --kp-ink:#0f172a;--kp-soft:#334155;--kp-muted:#475569;--kp-faint:#52657d;
+  --kp-bg:#eceef2;--kp-surface:rgba(255,255,255,.72);--kp-surface-solid:#f7f9fc;
+  --kp-glass-tint:rgba(255,255,255,.62);--kp-glass-border:rgba(8,145,178,.22);
+  --kp-header-bg:rgba(242,244,248,.97);
+  --kp-radius-card:28px;--kp-radius-control:16px;--kp-radius-pill:999px;
+  --kp-shadow-card:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -1px 0 rgba(15,23,42,.05),
+    0 0 0 1px rgba(8,145,178,.06),0 2px 4px rgba(15,23,42,.06),
+    0 16px 36px -14px rgba(8,145,178,.35),0 10px 28px -12px rgba(15,23,42,.22);
+  --kp-shadow-card-hover:inset 0 1px 0 rgba(255,255,255,.7),0 0 24px -6px rgba(8,145,178,.55),
+    0 22px 42px -16px rgba(15,23,42,.35);
+  --kp-shadow-dock:0 18px 40px -14px rgba(15,23,42,.38),0 4px 14px -6px rgba(8,145,178,.35),
+    inset 0 1px 0 rgba(255,255,255,.65);
+  --kp-shadow-primary:0 12px 28px -10px rgba(0,122,255,.65),inset 0 1px 0 rgba(255,255,255,.45);
+  --kp-focus-ring:0 0 0 3px rgba(8,145,178,.35);
+  --kp-spring:cubic-bezier(.34,1.56,.64,1);--kp-ease:cubic-bezier(.22,1,.36,1);
+  --kp-dock-h:78px;--kp-touch:44px;
+  --kp-safe-top:env(safe-area-inset-top,0px);--kp-safe-bottom:env(safe-area-inset-bottom,0px);
+  --kp-safe-left:env(safe-area-inset-left,0px);--kp-safe-right:env(safe-area-inset-right,0px);
+  --kp-banner-bottom:calc(var(--kp-dock-h) + var(--kp-safe-bottom) + 16px);
+}
+.dark{
+  --kp-ink:#e2e8f0;--kp-soft:#cbd5e1;--kp-muted:#b6c2d4;--kp-faint:#9fb0c6;
+  --kp-bg:#0a0d14;--kp-surface:rgba(15,23,42,.72);--kp-surface-solid:#0f1622;
+  --kp-glass-tint:rgba(15,23,42,.66);--kp-glass-border:rgba(56,189,248,.28);
+  --kp-header-bg:rgba(10,13,20,.97);
+  --kp-shadow-card:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(0,0,0,.4),
+    0 0 18px -4px rgba(8,145,178,.45),0 18px 38px -14px rgba(0,0,0,.65);
+  --kp-shadow-dock:0 18px 40px -14px rgba(0,0,0,.7),0 4px 14px -6px rgba(8,145,178,.45),
+    inset 0 1px 0 rgba(255,255,255,.16);
+}
+/* Viewport unchai yaksaan: svh pehle, dvh jahan mile (Safari address bar). */
+html,body,#root{min-height:100svh;min-height:100dvh}
+</style>
   <style id="kamaal-sweep-all">
-/* Sweep effect sab jagah (user order 2026-12-24): halki sheen lehar buttons/cards par */
-button,[role="button"],.lq-button,.ios-glass-card,.crystal-glass{position:relative;overflow:hidden}
-button::after,[role="button"]::after,.lq-button::after,.ios-glass-card::after,.crystal-glass::after{
+/* Sweep (shell 3.1.0): infinite lehar band — sirf hover (pointer fine)
+   ya dabane par aik bar, transform se. Full-screen chamak wapas nahi. */
+button,[role="button"],.lq-button,.ios-glass-card{position:relative;overflow:hidden}
+button::after,[role="button"]::after,.lq-button::after,.ios-glass-card::after{
 content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;
 background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.38) 50%,transparent 58%);
-transform:translateX(-130%) skewX(-12deg);animation:kamaal-sweep-all 4.8s ease-in-out infinite}
-.ios-glass-card::after,.crystal-glass::after{background:linear-gradient(105deg,transparent 44%,rgba(255,255,255,.24) 50%,transparent 56%);animation-duration:6.5s}
-button:nth-of-type(2n)::after{animation-delay:1.2s}button:nth-of-type(3n)::after{animation-delay:2.4s}
-.ios-glass-card:nth-of-type(2n)::after,.crystal-glass:nth-of-type(2n)::after{animation-delay:2s}
-@keyframes kamaal-sweep-all{0%{transform:translateX(-130%) skewX(-12deg)}18%,100%{transform:translateX(130%) skewX(-12deg)}}
-nav button::after,nav [role="radio"]::after{display:none!important;animation:none!important}
-@media (prefers-reduced-motion:reduce){button::after,[role="button"]::after,.lq-button::after,.ios-glass-card::after,.crystal-glass::after{animation:none!important;display:none!important}}
+transform:translateX(-130%) skewX(-12deg);transition:transform .7s var(--kp-ease)}
+.ios-glass-card::after{background:linear-gradient(105deg,transparent 44%,rgba(255,255,255,.24) 50%,transparent 56%)}
+@media(hover:hover) and (pointer:fine){
+button:hover::after,[role="button"]:hover::after,.lq-button:hover::after,.ios-glass-card:hover::after{
+transform:translateX(130%) skewX(-12deg)}}
+button:active::after,[role="button"]:active::after{transform:translateX(130%) skewX(-12deg)}
+nav button::after,nav [role="radio"]::after{display:none!important}
+@media (prefers-reduced-motion:reduce){button::after,[role="button"]::after,.lq-button::after,.ios-glass-card::after{display:none!important}}
 </style><style id="kamaal-premium29">
 /* Premium motion nizam 2026-12-29 (Mozammil: library jo website par use ho sakti
    hai sab add karo, farq saaf dikhna chahiye). Kamaal pehchan: Light + Pro Glass,
    cyan/blue accent. Vidvip rang copy nahi. Reduced-motion par sab band. */
-:root{--kp-accent:#0891b2;--kp-accent2:#2563eb;--kp-violet:#7c3aed;
---kp-spring:cubic-bezier(.34,1.56,.64,1);--kp-ease:cubic-bezier(.22,1,.36,1)}
+/* Tokens kamaal-tokens31 mein hain (aik malik). */
 ::selection{background:rgba(8,145,178,.30)}
 html{scroll-behavior:smooth}
 /* --- Edge glow + glass depth + animated border (cards/panels) --- */
-.ios-glass-card,.crystal-glass,.bg-panel{
-  border:1px solid rgba(8,145,178,.22)!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -1px 0 rgba(15,23,42,.05),
-    0 0 0 1px rgba(8,145,178,.06),0 2px 4px rgba(15,23,42,.06),
-    0 16px 36px -14px rgba(8,145,178,.35),0 10px 28px -12px rgba(15,23,42,.22);
-  transition:transform .4s var(--kp-spring),box-shadow .4s ease,border-color .3s ease;
-  animation:kp-card-in .6s var(--kp-spring) both}
-.dark .ios-glass-card,.dark .crystal-glass,.dark .bg-panel{
-  border-color:rgba(56,189,248,.28)!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(0,0,0,.4),
-    0 0 18px -4px rgba(8,145,178,.45),0 18px 38px -14px rgba(0,0,0,.65)}
-@keyframes kp-card-in{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
-.ios-glass-card:nth-of-type(2n),.crystal-glass:nth-of-type(2n),.bg-panel:nth-of-type(2n){animation-delay:.06s}
-.ios-glass-card:nth-of-type(3n),.crystal-glass:nth-of-type(3n),.bg-panel:nth-of-type(3n){animation-delay:.12s}
-.ios-glass-card:nth-of-type(4n),.crystal-glass:nth-of-type(4n),.bg-panel:nth-of-type(4n){animation-delay:.18s}
+.ios-glass-card,.bg-panel{
+  border:1px solid var(--kp-glass-border)!important;
+  box-shadow:var(--kp-shadow-card);
+  transition:transform .4s var(--kp-spring),box-shadow .4s ease,border-color .3s ease}
+.dark .ios-glass-card,.dark .bg-panel{border-color:var(--kp-glass-border)!important}
+/* Card entrance sirf kp-reveal (dohra entrance takrao khatam). */
 @media(hover:hover) and (pointer:fine){
-  .ios-glass-card:hover,.crystal-glass:hover,.bg-panel:hover{transform:translateY(-3px);
+  .ios-glass-card:hover,.bg-panel:hover{transform:translateY(-3px);
     border-color:rgba(8,145,178,.45)!important;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 0 24px -6px rgba(8,145,178,.55),
-      0 22px 42px -16px rgba(15,23,42,.35)}}
+    box-shadow:var(--kp-shadow-card-hover)}}
 /* --- Scroll reveal (JS IntersectionObserver .kp-reveal -> .kp-in) --- */
 .kp-reveal{opacity:0;transform:translateY(26px) scale(.99);
   transition:opacity .55s var(--kp-ease),transform .65s var(--kp-spring)}
@@ -99,47 +130,45 @@ html{scroll-behavior:smooth}
 button,[role="button"],.lq-button,[role="tab"],[role="radio"],a{
   transition:transform .22s var(--kp-spring),box-shadow .3s ease,opacity .2s ease,
     background-color .25s ease,color .25s ease,border-color .25s ease}
-button:active,[role="button"]:active,.lq-button:active{transform:scale(.93)}
+button:active,[role="button"]:active,.lq-button:active{transform:scale(.97)}
 button:disabled:active{transform:none}
 @media(hover:hover) and (pointer:fine){button:hover,[role="button"]:hover{transform:translateY(-1px)}}
 /* --- Floating nav / tab transition --- */
-nav{backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);
-  box-shadow:0 -1px 0 rgba(8,145,178,.18),0 -12px 32px -16px rgba(15,23,42,.35)}
+nav.fixed{backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5)}
 nav button,nav [role="radio"],[role="tab"]{transition:transform .3s var(--kp-spring),opacity .25s ease,color .25s ease,background-color .3s ease}
-nav button:active,[role="tab"]:active{transform:scale(.88)}
-nav button[aria-selected="true"],[role="tab"][aria-selected="true"]{
+nav button:active,[role="tab"]:active{transform:scale(.97)}
+nav button[aria-selected="true"],nav button[aria-current="page"],
+nav [role="radio"][aria-checked="true"],[role="tab"][aria-selected="true"]{
   box-shadow:0 0 16px -2px rgba(8,145,178,.55);animation:kp-tab-pop .45s var(--kp-spring)}
 @keyframes kp-tab-pop{0%{transform:scale(.85)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
-/* --- Page transition (JS nav click par .kp-page-in) --- */
-.kp-page-in{animation:kp-page-in .5s var(--kp-ease) both}
-@keyframes kp-page-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* Page transition bundle ka ViewTransition hai (dohra transition khatam). */
 /* --- Switch / toggle spring --- */
 [role="switch"]{transition:background-color .3s ease,box-shadow .3s ease,transform .22s var(--kp-spring)}
-[role="switch"]:active{transform:scale(.94)}
+[role="switch"]:active{transform:scale(.97)}
 [role="switch"][aria-checked="true"]{box-shadow:0 0 14px -2px rgba(8,145,178,.65)}
-[role="switch"]>*{transition:transform .38s var(--kp-spring)}
 /* --- Progress wave + glow --- */
 [role="progressbar"]{overflow:hidden;border-radius:999px;
   box-shadow:inset 0 1px 3px rgba(15,23,42,.18)}
-[role="progressbar"]>*{transition:width .35s var(--kp-ease);
-  background-image:linear-gradient(110deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.45) 50%,rgba(255,255,255,0) 70%);
-  background-size:200% 100%;animation:kp-progress-wave 1.4s linear infinite;
+[role="progressbar"]>*{position:relative;overflow:hidden;transition:width .15s var(--kp-ease);
   box-shadow:0 0 16px rgba(8,145,178,.65)}
-@keyframes kp-progress-wave{from{background-position:180% 0}to{background-position:-80% 0}}
+[role="progressbar"]>*::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);
+  transform:translateX(-100%);animation:kp-progress-wave 1.4s linear infinite}
+@keyframes kp-progress-wave{to{transform:translateX(100%)}}
 /* --- Load shimmer / skeleton --- */
-[aria-busy="true"],.animate-pulse{position:relative;overflow:hidden}
+[aria-busy="true"]{position:relative;overflow:hidden}
 [aria-busy="true"]::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.35) 50%,transparent 60%);
   transform:translateX(-120%);animation:kp-shimmer 1.5s ease-in-out infinite}
 @keyframes kp-shimmer{to{transform:translateX(120%)}}
 /* --- Dialog / sheet / toast spring --- */
-[role="dialog"],[data-sonner-toast]{animation:kp-dialog-in .45s var(--kp-spring) both;
+[role="dialog"],dialog[open]{animation:kp-dialog-in .45s var(--kp-spring) both;
   box-shadow:0 0 0 1px rgba(8,145,178,.20),0 24px 60px -18px rgba(15,23,42,.45)}
 @keyframes kp-dialog-in{from{opacity:0;transform:translateY(26px) scale(.96)}to{opacity:1;transform:none}}
 /* --- Typography motion --- */
 h1,h2,.kamaal-title{animation:kp-title-in .7s var(--kp-ease) both}
-@keyframes kp-title-in{from{opacity:0;letter-spacing:.04em;transform:translateY(8px)}
-  to{opacity:1;letter-spacing:normal;transform:none}}
+@keyframes kp-title-in{from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:none}}
 /* --- Inputs focus glow --- */
 :focus-visible{outline:2px solid var(--kp-accent);outline-offset:2px;border-radius:8px}
 input,textarea,select{transition:box-shadow .3s ease,border-color .3s ease,transform .22s var(--kp-spring)}
@@ -169,20 +198,26 @@ header.kp-scrolled{box-shadow:0 1px 0 rgba(8,145,178,.25),0 16px 36px -16px rgba
    Sirf visual hai, kaam nahi badalta. Reduced-motion par band. */
 (function(){try{
   var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function hapticsOn(){try{var p=JSON.parse(localStorage.getItem('kamaal_v2_prefs')||'{}');
+    return p.hapticsEnabled!==false&&p.haptics!==false}catch(_){return true}}
   if('vibrate' in navigator&&!reduced){
     document.addEventListener('click',function(e){
+      if(!hapticsOn())return;
       var t=e.target&&e.target.closest?e.target.closest('button,[role="button"],[role="tab"],[role="switch"]'):null;
       if(t&&!t.disabled){try{navigator.vibrate(10)}catch(_){}}
     },{passive:true,capture:true});
   }
   if(reduced)return;
-  var SEL='.ios-glass-card,.crystal-glass,.bg-panel,section,video';
+  var SEL='.ios-glass-card,.bg-panel,section,video';
   var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){
     es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('kp-in');io.unobserve(en.target)}})
   },{threshold:.08,rootMargin:'0px 0px -4% 0px'}):null;
   function arm(root){
     if(!io||!root.querySelectorAll)return;
-    root.querySelectorAll(SEL).forEach(function(el,i){
+    var list=[];
+    if(root.nodeType===1&&root.matches&&root.matches(SEL))list.push(root);
+    root.querySelectorAll(SEL).forEach(function(el){list.push(el)});
+    list.forEach(function(el,i){
       if(el.classList.contains('kp-reveal')||el.classList.contains('kp-in'))return;
       el.classList.add('kp-reveal');
       el.style.transitionDelay=Math.min(i%6,5)*60+'ms';
@@ -192,20 +227,17 @@ header.kp-scrolled{box-shadow:0 1px 0 rgba(8,145,178,.25),0 16px 36px -16px rgba
   function boot(){arm(document);
     if('MutationObserver' in window){
       var mo=new MutationObserver(function(ms){ms.forEach(function(m){
-        m.addedNodes&&m.addedNodes.forEach(function(n){if(n.nodeType===1)arm(n.parentNode||document)})})});
+        m.addedNodes&&m.addedNodes.forEach(function(n){if(n.nodeType===1)arm(n)})})});
       mo.observe(document.body,{childList:true,subtree:true});
     }
-    document.addEventListener('click',function(e){
-      var t=e.target&&e.target.closest?e.target.closest('nav button,[role="tab"]'):null;
-      if(!t)return;
-      var main=document.querySelector('main')||document.getElementById('root');
-      if(main){main.classList.remove('kp-page-in');void main.offsetWidth;main.classList.add('kp-page-in')}
-    },{passive:true});
-    var onScroll=function(){
+    var scrollTick=false;
+    var onScroll=function(){scrollTick=false;
       var hd=document.querySelector('header');
       if(hd)hd.classList.toggle('kp-scrolled',window.scrollY>24);
     };
-    window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+    window.addEventListener('scroll',function(){
+      if(!scrollTick){scrollTick=true;requestAnimationFrame(onScroll)}
+    },{passive:true});onScroll();
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 }catch(_){}})();
@@ -218,9 +250,8 @@ header.kp-scrolled{box-shadow:0 1px 0 rgba(8,145,178,.25),0 16px 36px -16px rgba
    Fix: header ko solid-ish frosted backdrop + neeche hairline, taake peeche
    wala content kabhi text ke upar na charhe. Design/tiers/credits waisay hi. */
 header{padding-bottom:.5rem;border-bottom:1px solid rgba(8,145,178,.16);
-  background:rgba(242,244,248,.97);
+  background:var(--kp-header-bg);
   backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4)}
-.dark header{background:rgba(10,13,20,.97)}
 /* --- Numbers hamesha saaf, hilte nahi --- */
 body{font-variant-numeric:tabular-nums;text-rendering:optimizeLegibility;
   -webkit-tap-highlight-color:transparent}
@@ -233,15 +264,15 @@ p{text-wrap:pretty}
 button svg,[role="button"] svg,a svg{flex:none;vertical-align:-.12em}
 /* --- Inputs touch size saaf (switch/radio ka size nahi chherna) --- */
 select,input[type="text"],input[type="password"],input[type="email"],textarea{min-height:44px}
-input::placeholder,textarea::placeholder{opacity:.55}
+input::placeholder,textarea::placeholder{color:var(--kp-faint);opacity:1}
 /* --- Dropdown: chevron ki jagah, text kata nahi --- */
 select{padding-right:2.4rem;text-overflow:ellipsis}
 /* --- Toggle knob depth --- */
 [role="switch"]>*{box-shadow:0 2px 6px rgba(15,23,42,.28),inset 0 1px 0 rgba(255,255,255,.8)}
 [role="switch"][aria-checked="false"]{box-shadow:inset 0 1px 3px rgba(15,23,42,.18)}
 /* --- Nav active chhota dot --- */
-nav button[aria-selected="true"],nav [role="radio"][aria-checked="true"]{position:relative}
-nav button[aria-selected="true"]::before,nav [role="radio"][aria-checked="true"]::before{
+nav button[aria-selected="true"],nav button[aria-current="page"],nav [role="radio"][aria-checked="true"]{position:relative}
+nav button[aria-selected="true"]::before,nav button[aria-current="page"]::before,nav [role="radio"][aria-checked="true"]::before{
   content:"";position:absolute;left:50%;bottom:3px;width:4px;height:4px;border-radius:999px;
   background:currentColor;transform:translateX(-50%);opacity:.9}
 /* --- Card ke andar hairline divider jahan border-dashed empty area hai --- */
@@ -250,17 +281,76 @@ nav button[aria-selected="true"]::before,nav [role="radio"][aria-checked="true"]
   background-size:14px 14px;transition:border-color .3s ease,background-color .3s ease}
 body.kp-dragging [class*="border-dashed"]{border-color:rgba(8,145,178,.85)!important;
   background-color:rgba(8,145,178,.08)}
-/* --- Toast success/error chhoti pehchan --- */
-[data-sonner-toast][data-type="success"]{box-shadow:inset 3px 0 0 #16a34a,0 18px 44px -16px rgba(15,23,42,.4)}
-[data-sonner-toast][data-type="error"]{box-shadow:inset 3px 0 0 #dc2626,0 18px 44px -16px rgba(15,23,42,.4)}
 /* --- Scroll progress hairline (JS width) --- */
-#kp-scroll-line{position:fixed;top:0;left:0;height:2px;width:0;z-index:60;pointer-events:none;
+#kp-scroll-line{position:fixed;top:var(--kp-safe-top);left:0;height:2px;width:100%;z-index:60;pointer-events:none;
   background:linear-gradient(90deg,var(--kp-accent),var(--kp-accent2));
-  box-shadow:0 0 8px rgba(8,145,178,.7);transition:width .12s linear}
+  box-shadow:0 0 8px rgba(8,145,178,.7);transform:scaleX(0);transform-origin:0 50%;
+  transition:transform .12s linear}
 /* --- Disabled saaf, cursor sahi --- */
 button:disabled,[aria-disabled="true"]{cursor:not-allowed;filter:saturate(.55)}
 a,button,[role="button"],[role="tab"],[role="switch"],select{cursor:pointer}
 @media (prefers-reduced-motion:reduce){#kp-scroll-line{transition:none}}
+</style>
+<style id="kamaal-adaptive31">
+/* Phase 2/3 + modern look (shell 3.1.0-adaptive): capability se chalta
+   hai (html data-cap-* session33 lagata hai), browser naam se nahi.
+   Light+Pro Glass pehchan wahi, band cheezain wapas nahi. */
+/* --- Backdrop na mile to solid glass: text hamesha parha jaye --- */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .ios-glass-card,.bg-panel,nav.fixed,header,[role="dialog"],dialog{
+    background:var(--kp-surface-solid)!important;backdrop-filter:none!important;
+    -webkit-backdrop-filter:none!important}}
+html[data-cap-backdrop="no"] .ios-glass-card,html[data-cap-backdrop="no"] .bg-panel,
+html[data-cap-backdrop="no"] nav.fixed,html[data-cap-backdrop="no"] header,
+html[data-cap-backdrop="no"] [role="dialog"],html[data-cap-backdrop="no"] dialog{
+  background:var(--kp-surface-solid)!important;backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important}
+/* --- Contrast: faint/muted token se (purani halki grey se gehra) --- */
+.text-muted{color:var(--kp-muted)!important}
+.text-soft{color:var(--kp-soft)}
+/* --- Card hierarchy: aik radius, token shadow --- */
+.ios-glass-card{border-radius:var(--kp-radius-card)}
+/* --- Floating dock: asal pill nav.fixed ke andar hai --- */
+nav:not(.fixed){backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
+nav.fixed{box-shadow:none}
+nav.fixed>*{border:1px solid var(--kp-glass-border);border-radius:var(--kp-radius-pill);
+  box-shadow:var(--kp-shadow-dock)}
+nav.fixed [role="radio"]{min-height:48px}
+/* --- Primary button wazeh --- */
+button[class*="007aff"],button[class*="0a84ff"]{
+  box-shadow:var(--kp-shadow-primary);font-weight:700}
+/* --- Focus ring har jagah (keyboard) --- */
+:focus-visible{outline:2px solid var(--kp-accent);outline-offset:2px;
+  box-shadow:var(--kp-focus-ring)}
+/* --- Touch target 44px (switch ka size nahi chherna) --- */
+@media(pointer:coarse){
+  button,[role="button"],[role="tab"],[role="radio"]{min-height:var(--kp-touch)}
+  input,textarea,select{font-size:max(16px,1em)}}
+/* Hover na ho to chipka hua hover transform band */
+html[data-cap-hover="no"] button:hover,html[data-cap-hover="no"] [role="button"]:hover,
+html[data-cap-hover="no"] .ios-glass-card:hover,html[data-cap-hover="no"] .bg-panel:hover{
+  transform:none}
+/* --- Keyboard: dialog visualViewport unchai ke andar, input dock se upar --- */
+dialog,[role="dialog"]{max-height:calc(var(--kp-vv-h,100dvh) - var(--kp-safe-top)
+  - var(--kp-safe-bottom) - 24px)}
+input,textarea,select{scroll-margin-bottom:calc(var(--kp-dock-h) + var(--kp-safe-bottom) + 20px);
+  scroll-margin-top:calc(var(--kp-safe-top) + 84px)}
+html[data-kb-open="1"] #kp-scroll-line{display:none}
+dialog::backdrop{background:rgba(15,23,42,.45);backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  dialog::backdrop{background:rgba(15,23,42,.62)}}
+/* --- color-mix/:has jahan mile, warna upar wala fallback hi chalega --- */
+html[data-cap-colormix="yes"] ::selection{
+  background:color-mix(in srgb,var(--kp-accent) 32%,transparent)}
+html[data-cap-has="yes"] .ios-glass-card:has([role="progressbar"]),
+html[data-cap-has="yes"] .bg-panel:has([role="progressbar"]){
+  border-color:var(--kp-accent)!important}
+/* --- Desktop saans: column 1200 se zyada na phailay, kinare saaf --- */
+@media(min-width:1024px){
+  #root>.relative{max-width:1200px;margin-inline:auto;width:100%}
+  header{border-radius:0 0 var(--kp-radius-card) var(--kp-radius-card)}}
+@media(min-width:1280px){#root>.relative{max-width:1240px}}
 </style>
 <script id="kamaal-details29b-js">
 /* Chhoti details JS: scroll hairline + drag par dropzone glow. Sirf visual. */
@@ -270,7 +360,7 @@ a,button,[role="button"],[role="tab"],[role="switch"],select{cursor:pointer}
   var tick=false;
   function upd(){tick=false;var h=document.documentElement;
     var max=h.scrollHeight-h.clientHeight;
-    line.style.width=(max>0?Math.min(100,window.scrollY/max*100):0)+'%';}
+    line.style.transform='scaleX('+(max>0?Math.min(1,window.scrollY/max):0)+')';}
   window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});
   window.addEventListener('resize',upd,{passive:true});upd();
   var depth=0;
