@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light" data-liquid-scheme="light" data-experience="pro" data-shell="3.1.1-progress31">
+<html lang="en" data-theme="light" data-liquid-scheme="light" data-experience="pro" data-shell="3.2.0-deep31">
   <head>
     <meta charset="UTF-8" />
     <meta
@@ -13,7 +13,7 @@
     />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="theme-color" content="#eceef2" />
-    <meta name="kamaal-shell" content="3.1.1-progress31" />
+    <meta name="kamaal-shell" content="3.2.0-deep31" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Kamaal" />
@@ -21,6 +21,8 @@
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
     <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-180.png" />
+    <link rel="apple-touch-startup-image" href="/splash-750x1334.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="/splash-1170x2532.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <script>
       (function () {
@@ -44,8 +46,8 @@
         document.documentElement.dataset.experience = experience;
       })();
     </script>
-    <script src="/assets/kamaal-session33.js"></script>
-    <script type="module" crossorigin src="/assets/main-progress31.js"></script>
+    <script src="/assets/kamaal-session34.js"></script>
+    <script type="module" crossorigin src="/assets/main-deep31.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/react-vendor-CjtBaOAA.js">
     <link rel="modulepreload" crossorigin href="/assets/ui-sdk-B7KGh8Xs.js">
     <link rel="modulepreload" crossorigin href="/assets/liquid-glass-badge26.js">
@@ -112,14 +114,14 @@ nav button::after,nav [role="radio"]::after{display:none!important}
 ::selection{background:rgba(8,145,178,.30)}
 html{scroll-behavior:smooth}
 /* --- Edge glow + glass depth + animated border (cards/panels) --- */
-.ios-glass-card,.bg-panel{
+.ios-glass-card,.bg-panel,[data-glass-host]{
   border:1px solid var(--kp-glass-border)!important;
   box-shadow:var(--kp-shadow-card);
   transition:transform .4s var(--kp-spring),box-shadow .4s ease,border-color .3s ease}
-.dark .ios-glass-card,.dark .bg-panel{border-color:var(--kp-glass-border)!important}
+.dark .ios-glass-card,.dark .bg-panel,.dark [data-glass-host]{border-color:var(--kp-glass-border)!important}
 /* Card entrance sirf kp-reveal (dohra entrance takrao khatam). */
 @media(hover:hover) and (pointer:fine){
-  .ios-glass-card:hover,.bg-panel:hover{transform:translateY(-3px);
+  .ios-glass-card:hover,.bg-panel:hover,[data-glass-host]:hover{transform:translateY(-3px);
     border-color:rgba(8,145,178,.45)!important;
     box-shadow:var(--kp-shadow-card-hover)}}
 /* --- Scroll reveal (JS IntersectionObserver .kp-reveal -> .kp-in) --- */
@@ -208,10 +210,11 @@ header.kp-scrolled{box-shadow:0 1px 0 rgba(8,145,178,.25),0 16px 36px -16px rgba
     },{passive:true,capture:true});
   }
   if(reduced)return;
-  var SEL='.ios-glass-card,.bg-panel,section,video';
+  var SEL='.ios-glass-card,.bg-panel,[data-glass-host],video';
   var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){
-    es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('kp-in');io.unobserve(en.target)}})
-  },{threshold:.08,rootMargin:'0px 0px -4% 0px'}):null;
+    es.forEach(function(en){if(en.isIntersecting){var el=en.target;el.classList.add('kp-in');
+      setTimeout(function(){el.style.transitionDelay=''},700);io.unobserve(el)}})
+  },{threshold:0,rootMargin:'0px 0px -4% 0px'}):null;
   function arm(root){
     if(!io||!root.querySelectorAll)return;
     var list=[];
