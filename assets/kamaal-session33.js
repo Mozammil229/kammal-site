@@ -27,7 +27,7 @@
   function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
 
   // --- Phase 2 adaptive engine: capability, browser naam nahi ---
-  var SHELL_VERSION = '3.1.0-adaptive';
+  var SHELL_VERSION = '3.1.1-progress31';
   var caps = {
     shell: SHELL_VERSION, backdrop: 'no', webcodecs: 'unknown',
     wakelock: 'no', storage: 'unknown', install: 'no',
