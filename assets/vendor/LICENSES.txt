@@ -1,0 +1,6 @@
+Vendored third-party files (self-hosted 2026-12-31, CDN dependency khatam):
+- ffmpeg/      @ffmpeg/ffmpeg 0.12.10 (MIT) https://unpkg.com/@ffmpeg/ffmpeg@0.12.10/dist/esm/
+- ffmpeg-util/ @ffmpeg/util 0.12.1 (MIT) https://unpkg.com/@ffmpeg/util@0.12.1/dist/esm/
+- ffmpeg-core/ @ffmpeg/core 0.12.6 (MIT wrapper; FFmpeg core LGPL/GPL components) https://unpkg.com/@ffmpeg/core@0.12.6/dist/esm/
+- mediabunny/  mediabunny 1.66.8 (MPL-2.0, header file mein maujood) https://cdn.jsdelivr.net/npm/mediabunny@1.66.8/dist/bundles/mediabunny.mjs
+Files as-is download, koi tabdeeli nahi.
