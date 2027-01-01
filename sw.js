@@ -9,7 +9,7 @@
    - Static same-origin: stale-while-revalidate (foran cache, peeche update).
    - ffmpeg/mediabunny CDN: runtime cache-first, doosra patch bara
      engine dobara na khinche. Google login/API kabhi cache nahi. */
-const VERSION = '3.2.2-fix0101';
+const VERSION = '3.2.3-nova01';
 const SHELL_CACHE = `kamaal-v2-shell-${VERSION}`;
 const RUNTIME_CACHE = 'kamaal-v2-runtime';
 const SHELL_PREFIX = 'kamaal-v2-shell-';
@@ -30,7 +30,7 @@ const PRECACHE = [
   '/icons/apple-touch-icon-180.png',
   '/icon.svg',
   '/assets/liquid-glass-badge26.js',
-  '/assets/main-deep31.js',
+  '/assets/main-nova01.js',
   '/assets/kamaal-session36.js',
   '/assets/main-lightpro26.css',
   '/assets/react-vendor-CjtBaOAA.js',

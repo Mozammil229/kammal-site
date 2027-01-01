@@ -1,4 +1,4 @@
-/* Kamaal session nizam — shell 3.2.2-fix0101 / session36 (2026-12-31,
+/* Kamaal session nizam — shell 3.2.3-nova01 / session36 (2026-12-31,
    Mozammil order: browser-adaptive Phase 1-6 shell ke andar asal):
    1) Screen on rahe (Wake Lock) jab app khuli ho, khaas patch par.
    2) Device pehchan: permanent device ID, har auth/authorize call
@@ -27,7 +27,7 @@
   function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
 
   // --- Phase 2 adaptive engine: capability, browser naam nahi ---
-  var SHELL_VERSION = '3.2.2-fix0101';
+  var SHELL_VERSION = '3.2.3-nova01';
   var caps = {
     shell: SHELL_VERSION, backdrop: 'no', webcodecs: 'unknown',
     wakelock: 'no', storage: 'unknown', install: 'no',
