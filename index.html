@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light" data-liquid-scheme="light" data-experience="pro" data-shell="3.2.3-nova01">
+<html lang="en" data-theme="light" data-liquid-scheme="light" data-experience="pro" data-shell="3.2.4-magnet02">
   <head>
     <meta charset="UTF-8" />
     <meta
@@ -13,7 +13,7 @@
     />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="theme-color" content="#eceef2" />
-    <meta name="kamaal-shell" content="3.2.3-nova01" />
+    <meta name="kamaal-shell" content="3.2.4-magnet02" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Kamaal" />
@@ -536,6 +536,242 @@ select{height:46px;white-space:nowrap}
 .kp-slider-value{color:#0369a1;font-weight:800;font-size:14px;font-variant-numeric:tabular-nums}
 .dark .kp-slider-value{color:#38bdf8}
 </style>
+<style id="kamaal-magnet02">
+/* MAGNET BOUNCE 2027-01-02 (Mozammil: sab ka alag time, alag transition,
+   thora slow, delay zyada, end par bounce, jagah se oopar ja kar magnet
+   ki tarah khinch kar wapas jagah par, unique look).
+   Har qism ki muddat/delay-step/overshoot alag. Sirf transform+opacity.
+   Delay cap JS mein 950ms. Reduced-motion par sab band. */
+:root{
+  --kp-mag-ease:cubic-bezier(.22,1.36,.36,1);
+  --kp-mag-ease-soft:cubic-bezier(.25,1.25,.4,1);
+  --kp-mag-ease-pop:cubic-bezier(.3,1.7,.45,1);
+}
+/* --- Magnet keyframes: neeche se, jagah se oopar, khinch kar wapas --- */
+@keyframes kp-mag-card{
+  0%{opacity:0;transform:translateY(34px) scale(.985)}
+  52%{opacity:1;transform:translateY(-11px) scale(1.008)}
+  72%{transform:translateY(5px) scale(.998)}
+  86%{transform:translateY(-2.5px) scale(1.002)}
+  100%{opacity:1;transform:none}}
+@keyframes kp-mag-btn{
+  0%{opacity:0;transform:translateY(20px) scale(.96)}
+  55%{opacity:1;transform:translateY(-6px) scale(1.03)}
+  75%{transform:translateY(3px) scale(.99)}
+  88%{transform:translateY(-1.5px) scale(1.01)}
+  100%{opacity:1;transform:none}}
+@keyframes kp-mag-pop{
+  0%{opacity:0;transform:scale(.72)}
+  55%{opacity:1;transform:scale(1.12)}
+  75%{transform:scale(.96)}
+  88%{transform:scale(1.03)}
+  100%{opacity:1;transform:none}}
+@keyframes kp-mag-title{
+  0%{opacity:0;transform:translateY(18px)}
+  55%{opacity:1;transform:translateY(-7px)}
+  76%{transform:translateY(3px)}
+  89%{transform:translateY(-1.5px)}
+  100%{opacity:1;transform:none}}
+@keyframes kp-mag-header{
+  0%{opacity:0;transform:translateY(-26px)}
+  58%{opacity:1;transform:translateY(6px)}
+  78%{transform:translateY(-3px)}
+  90%{transform:translateY(1px)}
+  100%{opacity:1;transform:none}}
+@keyframes kp-mag-dock{
+  0%{opacity:0;transform:translateY(42px) scale(.97)}
+  55%{opacity:1;transform:translateY(-10px) scale(1.01)}
+  74%{transform:translateY(4px) scale(.995)}
+  88%{transform:translateY(-2px)}
+  100%{opacity:1;transform:none}}
+@keyframes kp-mag-dialog{
+  0%{opacity:0;transform:translateY(40px) scale(.95)}
+  55%{opacity:1;transform:translateY(-12px) scale(1.012)}
+  75%{transform:translateY(5px) scale(.997)}
+  88%{transform:translateY(-2px)}
+  100%{opacity:1;transform:none}}
+@keyframes kp-mag-tab{
+  0%{transform:scale(.82)}
+  45%{transform:scale(1.12)}
+  68%{transform:scale(.97)}
+  84%{transform:scale(1.03)}
+  100%{transform:scale(1)}}
+/* --- Entrance: JS .kp-mag-wait lagata hai, dikhne par .kp-mag-in --- */
+.kp-mag-wait{opacity:0}
+.kp-mag-in{--mag-base:0ms;animation:var(--mag-name,kp-mag-btn) var(--mag-dur,.8s) var(--mag-ease,var(--kp-mag-ease)) both;
+  animation-delay:calc(var(--mag-base,0ms) + var(--kp-i,0)*var(--mag-step,80ms))}
+/* Har qism ka alag time / step / easing */
+header.kp-mag-in{--mag-name:kp-mag-header;--mag-dur:.95s;--mag-step:0ms}
+nav.fixed.kp-mag-in{--mag-name:kp-mag-dock;--mag-dur:1.05s;--mag-base:220ms;--mag-step:0ms}
+nav [role="radio"].kp-mag-in{--mag-name:kp-mag-btn;--mag-dur:.85s;--mag-step:110ms;--mag-ease:var(--kp-mag-ease-pop)}
+.ios-glass-card.kp-mag-in,.bg-panel.kp-mag-in,[data-glass-host].kp-mag-in{
+  --mag-name:kp-mag-card;--mag-dur:1.1s;--mag-step:120ms;--mag-ease:var(--kp-mag-ease-soft)}
+h1.kp-mag-in{--mag-name:kp-mag-title;--mag-dur:1s;--mag-step:90ms}
+h2.kp-mag-in,h3.kp-mag-in{--mag-name:kp-mag-title;--mag-dur:.95s;--mag-step:100ms}
+button.kp-mag-in,[role="button"].kp-mag-in,a.kp-mag-in{
+  --mag-name:kp-mag-btn;--mag-dur:.78s;--mag-step:75ms}
+button[class*="007aff"].kp-mag-in,button[class*="007AFF"].kp-mag-in,
+button[class*="0a84ff"].kp-mag-in,button[class*="0A84FF"].kp-mag-in,
+.pgb--prominent .pgb__btn.kp-mag-in{--mag-dur:.82s;--mag-step:85ms}
+[data-slot="segmented-control-item"].kp-mag-in{
+  --mag-name:kp-mag-pop;--mag-dur:.72s;--mag-step:70ms;--mag-ease:var(--kp-mag-ease-pop)}
+.drg__item.kp-mag-in{--mag-name:kp-mag-pop;--mag-dur:.74s;--mag-step:65ms;--mag-ease:var(--kp-mag-ease-pop)}
+[role="switch"].kp-mag-in{--mag-name:kp-mag-pop;--mag-dur:.7s;--mag-step:60ms;--mag-ease:var(--kp-mag-ease-pop)}
+input[type="range"].kp-mag-in,[role="slider"].kp-mag-in{
+  --mag-name:kp-mag-btn;--mag-dur:.8s;--mag-step:70ms}
+input.kp-mag-in,textarea.kp-mag-in,select.kp-mag-in{
+  --mag-name:kp-mag-btn;--mag-dur:.76s;--mag-step:65ms}
+video.kp-mag-in{--mag-name:kp-mag-card;--mag-dur:1.2s;--mag-step:100ms}
+img.kp-mag-in{--mag-name:kp-mag-pop;--mag-dur:.9s;--mag-step:80ms}
+[class*="badge"].kp-mag-in,[class*="Badge"].kp-mag-in{
+  --mag-name:kp-mag-pop;--mag-dur:.68s;--mag-step:55ms;--mag-ease:var(--kp-mag-ease-pop)}
+[class*="border-dashed"].kp-mag-in{--mag-name:kp-mag-card;--mag-dur:1s;--mag-step:90ms}
+li.kp-mag-in{--mag-name:kp-mag-btn;--mag-dur:.8s;--mag-step:70ms}
+/* Card reveal purana transition ab magnet animation ke peeche na lade */
+.kp-mag-in.kp-reveal{transition:none}
+/* --- Dialog / menu / toast: khulte hi magnet, andar stagger --- */
+[role="dialog"],dialog[open]{animation:kp-mag-dialog .9s var(--kp-mag-ease) both}
+[role="menu"],[role="listbox"]{animation:kp-mag-dialog .68s var(--kp-mag-ease) both}
+[role="status"],[role="alert"]{animation:kp-mag-btn .8s var(--kp-mag-ease-pop) both}
+[role="dialog"] :is(button,input,select,textarea,[role="switch"]){animation:kp-mag-btn .72s var(--kp-mag-ease) both}
+[role="dialog"] :is(button,input,select,textarea):nth-of-type(2){animation-delay:60ms}
+[role="dialog"] :is(button,input,select,textarea):nth-of-type(3){animation-delay:120ms}
+[role="dialog"] :is(button,input,select,textarea):nth-of-type(4){animation-delay:180ms}
+[role="dialog"] :is(button,input,select,textarea):nth-of-type(5){animation-delay:240ms}
+[role="dialog"] :is(button,input,select,textarea):nth-of-type(n+6){animation-delay:300ms}
+[role="option"],[role="menuitem"]{animation:kp-mag-btn .6s var(--kp-mag-ease) both;
+  transition:background-color .3s ease,transform .45s var(--kp-mag-ease-pop)}
+[role="option"]:nth-child(2),[role="menuitem"]:nth-child(2){animation-delay:45ms}
+[role="option"]:nth-child(3),[role="menuitem"]:nth-child(3){animation-delay:90ms}
+[role="option"]:nth-child(4),[role="menuitem"]:nth-child(4){animation-delay:135ms}
+[role="option"]:nth-child(n+5),[role="menuitem"]:nth-child(n+5){animation-delay:180ms}
+/* --- Dabana / chhorna / hover: slow spring, release par bounce --- */
+button,[role="button"],.lq-button,[role="tab"],[role="radio"],a{
+  transition:transform .48s var(--kp-mag-ease-pop),box-shadow .45s ease,opacity .3s ease,
+    background-color .35s ease,color .35s ease,border-color .35s ease}
+button:active,[role="button"]:active,.lq-button:active{transform:scale(.94) translateY(1px)}
+@media(hover:hover) and (pointer:fine){
+  button:hover,[role="button"]:hover{transform:translateY(-2px)}
+  .ios-glass-card:hover,.bg-panel:hover,[data-glass-host]:hover{
+    transform:translateY(-5px) scale(1.005)}
+  video:hover{transform:scale(1.02)}}
+.ios-glass-card,.bg-panel,[data-glass-host]{
+  transition:transform .65s var(--kp-mag-ease-soft),box-shadow .65s ease,border-color .45s ease}
+video{transition:transform .7s var(--kp-mag-ease-soft),box-shadow .6s ease}
+/* --- Nav / tab / segmented / chips / switch alag-alag --- */
+nav button,nav [role="radio"],[role="tab"]{
+  transition:transform .55s var(--kp-mag-ease-pop),opacity .35s ease,color .35s ease,background-color .45s ease}
+nav button:active,[role="tab"]:active{transform:scale(.93)}
+nav button[aria-selected="true"],nav button[aria-current="page"],
+nav [role="radio"][aria-checked="true"],[role="tab"][aria-selected="true"]{
+  animation:kp-mag-tab .78s var(--kp-mag-ease-pop)}
+[data-slot="segmented-control-item"]{
+  transition:transform .5s var(--kp-mag-ease-pop),color .35s ease,background-color .4s ease}
+[data-slot="segmented-control-item"]:active{transform:scale(.94)}
+[data-slot="segmented-control-item"][aria-checked="true"]{animation:kp-mag-tab .68s var(--kp-mag-ease-pop)}
+.drg__item{transition:transform .5s var(--kp-mag-ease-pop),background-color .4s ease,border-color .4s ease,box-shadow .45s ease}
+.drg__item:active{transform:scale(.95)}
+.drg__item.is-selected{animation:kp-mag-tab .66s var(--kp-mag-ease-pop)}
+[role="switch"]{transition:background-color .45s ease,box-shadow .45s ease,transform .5s var(--kp-mag-ease-pop)}
+[role="switch"]:active{transform:scale(.93)}
+[role="switch"]>*{transition:transform .55s var(--kp-mag-ease-pop)}
+.gst-switch::after{transition:transform .55s var(--kp-mag-ease-pop)}
+/* --- Input focus / slider / dropzone --- */
+input,textarea,select{
+  transition:box-shadow .5s ease,border-color .45s ease,transform .45s var(--kp-mag-ease-soft)}
+input:focus,textarea:focus,select:focus{transform:translateY(-1px)}
+input[type="range"],[role="slider"]{transition:transform .45s var(--kp-mag-ease-soft),opacity .35s ease}
+input[type="range"]:active,[role="slider"]:active{transform:scale(1.03)}
+[class*="border-dashed"]{transition:border-color .5s ease,background-color .5s ease,transform .55s var(--kp-mag-ease-soft)}
+body.kp-dragging [class*="border-dashed"]{transform:scale(1.01)}
+header{transition:box-shadow .6s ease,background-color .5s ease}
+/* --- Progress / shimmer / sweep slow --- */
+[role="progressbar"]>*{transition:width .35s var(--kp-ease)}
+[role="progressbar"]>*::after{animation-duration:2.2s}
+[aria-busy="true"]::after{animation-duration:2.4s}
+button::after,[role="button"]::after,.lq-button::after,.ios-glass-card::after{
+  transition:transform 1.05s var(--kp-ease) .08s}
+/* --- Page ViewTransition halka magnet --- */
+::view-transition-old(root){animation:kp-mag-page-out .45s ease both}
+::view-transition-new(root){animation:kp-mag-page-in .7s var(--kp-mag-ease-soft) both}
+@keyframes kp-mag-page-out{to{opacity:0;transform:translateY(-10px)}}
+@keyframes kp-mag-page-in{
+  0%{opacity:0;transform:translateY(26px)}
+  60%{opacity:1;transform:translateY(-6px)}
+  82%{transform:translateY(2px)}
+  100%{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .kp-mag-wait{opacity:1!important}
+  .kp-mag-in,[role="dialog"],dialog[open],[role="menu"],[role="listbox"],
+  [role="status"],[role="alert"],[role="option"],[role="menuitem"]{animation:none!important}
+  ::view-transition-old(root),::view-transition-new(root){animation:none!important}}
+</style>
+<script id="kamaal-magnet02-js">
+/* Magnet stagger JS: har element ko us ke group mein number (--kp-i),
+   dikhne par .kp-mag-in. Delay cap 950ms, sirf aik bar har element.
+   Tab/dialog khulne par naye element bhi stagger se aate hain. */
+(function(){try{
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var SEL=['header','nav.fixed','nav [role="radio"]',
+    '.ios-glass-card,.bg-panel,[data-glass-host]','h1','h2,h3',
+    '[data-slot="segmented-control-item"]','.drg__item','[role="switch"]',
+    'input[type="range"],[role="slider"]','video','img',
+    '[class*="badge"],[class*="Badge"]','[class*="border-dashed"]','li',
+    'button,[role="button"],a','input,textarea,select'].join(',');
+  var seen=new WeakSet(),batch=[],timer=null;
+  function visible(el){var r=el.getClientRects();return r.length&&r[0].width>0&&r[0].height>0}
+  function flush(){
+    timer=null;
+    var list=batch.splice(0).filter(function(el){return el.isConnected&&visible(el)});
+    list.forEach(function(el,i){
+      el.style.setProperty('--kp-i',String(Math.min(i,7)));
+      el.classList.remove('kp-mag-wait');el.classList.add('kp-mag-in');
+    });
+  }
+  var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){
+    es.forEach(function(en){if(en.isIntersecting){io.unobserve(en.target);
+      batch.push(en.target);if(!timer)timer=setTimeout(flush,40)}})
+  },{threshold:0,rootMargin:'0px 0px -2% 0px'}):null;
+  function arm(root){
+    if(!root||!root.querySelectorAll)return;
+    var list=[];
+    if(root.nodeType===1&&root.matches&&root.matches(SEL))list.push(root);
+    root.querySelectorAll(SEL).forEach(function(el){list.push(el)});
+    list.forEach(function(el){
+      if(seen.has(el))return;
+      /* Segmented container ke andar canvas wala hisa chhero nahi;
+         dialog ke andar walay CSS nth stagger se aate hain. */
+      if(el.closest&&el.closest('[role="dialog"],dialog'))return;
+      if(!visible(el))return;
+      seen.add(el);el.classList.add('kp-mag-wait');
+      if(io)io.observe(el);else{batch.push(el);if(!timer)timer=setTimeout(flush,40)}
+      /* Safety: viewport mein atka element kabhi ghayab na rahe */
+      setTimeout(function(){if(el.classList.contains('kp-mag-wait')&&el.isConnected){
+        var r=el.getBoundingClientRect();
+        if(r.bottom>0&&r.top<window.innerHeight){if(io)io.unobserve(el);
+          batch.push(el);if(!timer)timer=setTimeout(flush,40)}}},4000);
+    });
+  }
+  function boot(){
+    arm(document);
+    if('MutationObserver' in window){
+      var mo=new MutationObserver(function(ms){
+        var dirty=false;
+        ms.forEach(function(m){m.addedNodes&&m.addedNodes.forEach(function(n){
+          if(n.nodeType===1){arm(n);dirty=true}})});
+        if(dirty)setTimeout(function(){arm(document)},90);
+      });
+      mo.observe(document.body,{childList:true,subtree:true});
+    }
+    /* Tab/dialog khulne ke baad jo pehle chhupa tha wo bhi aaye */
+    document.addEventListener('click',function(){
+      setTimeout(function(){arm(document)},120);
+      setTimeout(function(){arm(document)},420);
+    },{passive:true,capture:true});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+}catch(_){}})();
+</script>
 </head>
   <body>
     <div id="root"></div>
