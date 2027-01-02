@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light" data-liquid-scheme="light" data-experience="pro" data-shell="3.2.8-fix04">
+<html lang="en" data-theme="light" data-liquid-scheme="light" data-experience="pro" data-shell="3.2.9-bilal01">
   <head>
     <meta charset="UTF-8" />
     <meta
@@ -13,7 +13,7 @@
     />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="theme-color" content="#eceef2" />
-    <meta name="kamaal-shell" content="3.2.8-fix04" />
+    <meta name="kamaal-shell" content="3.2.9-bilal01" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Kamaal" />
@@ -715,6 +715,69 @@ button::after,[role="button"]::after,.lq-button::after,.ios-glass-card::after{
 [data-slot="segmented-control"] button{opacity:1!important;animation:none!important;transform:none!important}
 [data-slot="segmented-control"] button>span:first-child{opacity:1!important}
 [data-glass-host]:hover{transform:none!important}
+</style>
+<style id="kamaal-bilal01">
+/* BILAL01 2027-01-02 Mozammil: Bilal library saaray component audit+order
+   ke baad har jagah mapping. Pani wala liquid glass material: frosted
+   beech readable, kinare bright rim + refraction edge, --glass-tint.
+   Magnet animation barqarar, kuch remove nahi, glass canvas band
+   barqarar (smudge bug wapas nahi). Audit: audits/bilal-library-audit */
+:root{--glass-tint:rgba(125,185,255,.16);--bilal-rim:rgba(255,255,255,.85);
+ --bilal-edge:rgba(125,185,255,.35);--bilal-shadow:0 10px 34px rgba(15,60,120,.16)}
+.dark{--glass-tint:rgba(56,150,255,.14);--bilal-rim:rgba(255,255,255,.34);
+ --bilal-edge:rgba(125,185,255,.30);--bilal-shadow:0 12px 36px rgba(0,0,0,.42)}
+/* GlassCard hold: sab cards/panels pani material */
+.ios-glass-card,.bg-panel,[data-glass-host]{
+ box-shadow:inset 0 1px 0 var(--bilal-rim),inset 0 -1px 0 var(--bilal-edge),
+ inset 1px 0 0 rgba(255,255,255,.28),inset -1px 0 0 rgba(255,255,255,.18),
+ var(--bilal-shadow)!important;
+ border:1px solid var(--bilal-edge)!important;
+ backdrop-filter:blur(14px) saturate(1.5);-webkit-backdrop-filter:blur(14px) saturate(1.5)}
+/* GlassButton press + GlassActionButton merge: swell + droplet glow */
+button,[role="button"],.lq-button{
+ box-shadow:inset 0 1px 0 var(--bilal-rim),inset 0 -1px 0 var(--bilal-edge),
+ 0 4px 16px rgba(15,60,120,.13)}
+.pgb--prominent .pgb__btn{box-shadow:inset 0 1px 0 rgba(255,255,255,.65),
+ 0 8px 26px rgba(0,103,216,.38),0 0 0 4px var(--glass-tint)!important}
+/* GlassTabs travel: segmented lens pill saaf, smudge nahi */
+[data-slot="segmented-control"]{box-shadow:inset 0 1px 0 var(--bilal-rim),
+ inset 0 0 0 1px var(--bilal-edge),0 6px 22px rgba(15,60,120,.14)!important;
+ backdrop-filter:blur(12px) saturate(1.5);-webkit-backdrop-filter:blur(12px) saturate(1.5)}
+/* GlassTabBar navigate: neeche floating dock */
+nav.fixed{box-shadow:inset 0 1px 0 var(--bilal-rim),inset 0 0 0 1px var(--bilal-edge),
+ 0 16px 44px rgba(15,60,120,.22)!important;
+ backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6)}
+/* GlassBadge flow */
+[class*="badge"],[class*="Badge"]{box-shadow:inset 0 1px 0 var(--bilal-rim),
+ inset 0 0 0 1px var(--bilal-edge)}
+/* GlassInput/Search/Select type-find-stretch */
+input,textarea,select{box-shadow:inset 0 1px 0 var(--bilal-rim),
+ inset 0 0 0 1px var(--bilal-edge),0 3px 12px rgba(15,60,120,.08)}
+input:focus,textarea:focus,select:focus{box-shadow:inset 0 1px 0 var(--bilal-rim),
+ 0 0 0 3px var(--glass-tint),0 6px 20px rgba(15,60,120,.16)!important;outline:none}
+/* Switch flip / Checkbox tick / RangeSlider slide */
+[role="switch"]{box-shadow:inset 0 1px 0 var(--bilal-rim),inset 0 0 0 1px var(--bilal-edge)}
+input[type="checkbox"]{accent-color:#007aff;transform:scale(1.15)}
+input[type="range"]{accent-color:#007aff}
+/* GlassDialog rise / Menu / Popover / Dropdown open-grow-unfold */
+[role="dialog"],dialog[open],[role="menu"],[role="listbox"]{
+ box-shadow:inset 0 1px 0 var(--bilal-rim),inset 0 0 0 1px var(--bilal-edge),
+ 0 24px 64px rgba(10,40,90,.28)!important;
+ backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6)}
+/* GlassToaster arrive */
+[role="status"],[role="alert"]{box-shadow:inset 0 1px 0 var(--bilal-rim),
+ inset 0 0 0 1px var(--bilal-edge),0 14px 40px rgba(10,40,90,.24)!important;
+ backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5)}
+/* GlassAccordion part + chips group share */
+details{box-shadow:inset 0 1px 0 var(--bilal-rim),inset 0 0 0 1px var(--bilal-edge)}
+.drg__item{box-shadow:inset 0 1px 0 var(--bilal-rim),inset 0 0 0 1px var(--bilal-edge)}
+.drg__item.is-selected{box-shadow:inset 0 1px 0 rgba(255,255,255,.7),
+ 0 6px 20px rgba(0,103,216,.30),0 0 0 3px var(--glass-tint)}
+/* Header liquid bar */
+header{backdrop-filter:blur(16px) saturate(1.55);-webkit-backdrop-filter:blur(16px) saturate(1.55);
+ box-shadow:inset 0 -1px 0 var(--bilal-edge)}
+@media (prefers-reduced-transparency:reduce){
+ .ios-glass-card,.bg-panel,nav.fixed,header{backdrop-filter:none;-webkit-backdrop-filter:none}}
 </style>
 <script id="kamaal-magnet02-js">
 /* Magnet stagger JS: har element ko us ke group mein number (--kp-i),
