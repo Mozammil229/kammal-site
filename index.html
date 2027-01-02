@@ -1,25 +1,543 @@
 <!DOCTYPE html>
-<html lang="en" data-shell="3.7.0-dobara01">
+<html lang="en" data-theme="light" data-liquid-scheme="light" data-experience="pro" data-shell="3.2.3-nova01">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover, interactive-widget=resizes-content"
+    />
     <title>Kamaal Patcher</title>
-    <meta name="description" content="Kamaal Patcher — Fast on-device video preparation ready for TikTok and social media, TikTok checker, credits and wallet." />
+    <meta
+      name="description"
+      content="Kamaal Patcher OS — Fast on-device video preparation ready for TikTok and social media, TikTok profile checker, credits & QR referral studio."
+    />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="theme-color" content="#eceef2" />
-    <meta name="kamaal-shell" content="3.7.0-dobara01" />
+    <meta name="kamaal-shell" content="3.2.3-nova01" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Kamaal" />
+
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
     <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-180.png" />
     <link rel="apple-touch-startup-image" href="/splash-750x1334.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
     <link rel="apple-touch-startup-image" href="/splash-1170x2532.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
     <link rel="manifest" href="/manifest.webmanifest" />
-  </head>
+    <script>
+      (function () {
+        var scheme = 'light';
+        var experience = 'pro';
+        try {
+          var raw = localStorage.getItem('kamaal_v2_prefs');
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && (parsed.theme === 'light' || parsed.theme === 'dark')) {
+              scheme = parsed.theme;
+            }
+            if (parsed && (parsed.experienceMode === 'pro' || parsed.experienceMode === 'free')) {
+              experience = parsed.experienceMode;
+            }
+          }
+        } catch (e) {}
+        document.documentElement.dataset.theme = scheme;
+        document.documentElement.dataset.liquidScheme = scheme;
+        document.documentElement.classList.toggle('dark', scheme === 'dark');
+        document.documentElement.dataset.experience = experience;
+      })();
+    </script>
+    <script src="/assets/kamaal-session36.js"></script>
+    <script type="module" crossorigin src="/assets/main-nova01.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-vendor-CjtBaOAA.js">
+    <link rel="modulepreload" crossorigin href="/assets/ui-sdk-B7KGh8Xs.js">
+    <link rel="modulepreload" crossorigin href="/assets/liquid-glass-badge26.js">
+    <link rel="stylesheet" crossorigin href="/assets/main-lightpro26.css">
+<style id="kamaal-tokens31">
+/* Phase 1 design tokens (shell 3.1.0-adaptive, 2026-12-31): aik token
+   malik rang/radius/glass/shadow/spring/dock/safe-area ka. Light+Pro
+   Glass pehchan wahi; bundle CSS ko haath nahi laga. */
+:root{
+  --kp-accent:#0891b2;--kp-accent2:#2563eb;--kp-violet:#7c3aed;
+  --kp-ink:#0f172a;--kp-soft:#334155;--kp-muted:#475569;--kp-faint:#52657d;
+  --kp-bg:#eceef2;--kp-surface:rgba(255,255,255,.72);--kp-surface-solid:#f7f9fc;
+  --kp-glass-tint:rgba(255,255,255,.62);--kp-glass-border:rgba(8,145,178,.22);
+  --kp-header-bg:rgba(242,244,248,.97);
+  --kp-radius-card:28px;--kp-radius-control:16px;--kp-radius-pill:999px;
+  --kp-shadow-card:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -1px 0 rgba(15,23,42,.05),
+    0 0 0 1px rgba(8,145,178,.06),0 2px 4px rgba(15,23,42,.06),
+    0 16px 36px -14px rgba(8,145,178,.35),0 10px 28px -12px rgba(15,23,42,.22);
+  --kp-shadow-card-hover:inset 0 1px 0 rgba(255,255,255,.7),0 0 24px -6px rgba(8,145,178,.55),
+    0 22px 42px -16px rgba(15,23,42,.35);
+  --kp-shadow-dock:0 18px 40px -14px rgba(15,23,42,.38),0 4px 14px -6px rgba(8,145,178,.35),
+    inset 0 1px 0 rgba(255,255,255,.65);
+  --kp-shadow-primary:0 12px 28px -10px rgba(0,122,255,.65),inset 0 1px 0 rgba(255,255,255,.45);
+  --kp-focus-ring:0 0 0 3px rgba(8,145,178,.35);
+  --kp-spring:cubic-bezier(.34,1.56,.64,1);--kp-ease:cubic-bezier(.22,1,.36,1);
+  --kp-dock-h:78px;--kp-touch:44px;
+  --kp-safe-top:env(safe-area-inset-top,0px);--kp-safe-bottom:env(safe-area-inset-bottom,0px);
+  --kp-safe-left:env(safe-area-inset-left,0px);--kp-safe-right:env(safe-area-inset-right,0px);
+  --kp-banner-bottom:calc(var(--kp-dock-h) + var(--kp-safe-bottom) + 16px);
+}
+.dark{
+  --kp-ink:#e2e8f0;--kp-soft:#cbd5e1;--kp-muted:#b6c2d4;--kp-faint:#9fb0c6;
+  --kp-bg:#0a0d14;--kp-surface:rgba(15,23,42,.72);--kp-surface-solid:#0f1622;
+  --kp-glass-tint:rgba(15,23,42,.66);--kp-glass-border:rgba(56,189,248,.28);
+  --kp-header-bg:rgba(10,13,20,.97);
+  --kp-shadow-card:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(0,0,0,.4),
+    0 0 18px -4px rgba(8,145,178,.45),0 18px 38px -14px rgba(0,0,0,.65);
+  --kp-shadow-dock:0 18px 40px -14px rgba(0,0,0,.7),0 4px 14px -6px rgba(8,145,178,.45),
+    inset 0 1px 0 rgba(255,255,255,.16);
+}
+/* Viewport unchai yaksaan: svh pehle, dvh jahan mile (Safari address bar). */
+html,body,#root{min-height:100svh;min-height:100dvh}
+</style>
+  <style id="kamaal-sweep-all">
+/* Sweep (shell 3.1.0): infinite lehar band — sirf hover (pointer fine)
+   ya dabane par aik bar, transform se. Full-screen chamak wapas nahi. */
+button,[role="button"],.lq-button,.ios-glass-card{position:relative;overflow:hidden}
+button::after,[role="button"]::after,.lq-button::after,.ios-glass-card::after{
+content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;
+background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.38) 50%,transparent 58%);
+transform:translateX(-130%) skewX(-12deg);transition:transform .7s var(--kp-ease)}
+.ios-glass-card::after{background:linear-gradient(105deg,transparent 44%,rgba(255,255,255,.24) 50%,transparent 56%)}
+@media(hover:hover) and (pointer:fine){
+button:hover::after,[role="button"]:hover::after,.lq-button:hover::after,.ios-glass-card:hover::after{
+transform:translateX(130%) skewX(-12deg)}}
+button:active::after,[role="button"]:active::after{transform:translateX(130%) skewX(-12deg)}
+nav button::after,nav [role="radio"]::after{display:none!important}
+@media (prefers-reduced-motion:reduce){button::after,[role="button"]::after,.lq-button::after,.ios-glass-card::after{display:none!important}}
+</style><style id="kamaal-premium29">
+/* Premium motion nizam 2026-12-29 (Mozammil: library jo website par use ho sakti
+   hai sab add karo, farq saaf dikhna chahiye). Kamaal pehchan: Light + Pro Glass,
+   cyan/blue accent. Vidvip rang copy nahi. Reduced-motion par sab band. */
+/* Tokens kamaal-tokens31 mein hain (aik malik). */
+::selection{background:rgba(8,145,178,.30)}
+html{scroll-behavior:smooth}
+/* --- Edge glow + glass depth + animated border (cards/panels) --- */
+.ios-glass-card,.bg-panel,[data-glass-host]{
+  border:1px solid var(--kp-glass-border)!important;
+  box-shadow:var(--kp-shadow-card);
+  transition:transform .4s var(--kp-spring),box-shadow .4s ease,border-color .3s ease}
+.dark .ios-glass-card,.dark .bg-panel,.dark [data-glass-host]{border-color:var(--kp-glass-border)!important}
+/* Card entrance sirf kp-reveal (dohra entrance takrao khatam). */
+@media(hover:hover) and (pointer:fine){
+  .ios-glass-card:hover,.bg-panel:hover,[data-glass-host]:hover{transform:translateY(-3px);
+    border-color:rgba(8,145,178,.45)!important;
+    box-shadow:var(--kp-shadow-card-hover)}}
+/* --- Scroll reveal (JS IntersectionObserver .kp-reveal -> .kp-in) --- */
+.kp-reveal{opacity:0;transform:translateY(26px) scale(.99);
+  transition:opacity .55s var(--kp-ease),transform .65s var(--kp-spring)}
+.kp-reveal.kp-in{opacity:1;transform:none}
+/* --- Har click spring (buttons, tabs, roles) --- */
+button,[role="button"],.lq-button,[role="tab"],[role="radio"],a{
+  transition:transform .22s var(--kp-spring),box-shadow .3s ease,opacity .2s ease,
+    background-color .25s ease,color .25s ease,border-color .25s ease}
+button:active,[role="button"]:active,.lq-button:active{transform:scale(.97)}
+button:disabled:active{transform:none}
+@media(hover:hover) and (pointer:fine){button:hover,[role="button"]:hover{transform:translateY(-1px)}}
+/* --- Floating nav / tab transition --- */
+nav.fixed{backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5)}
+nav button,nav [role="radio"],[role="tab"]{transition:transform .3s var(--kp-spring),opacity .25s ease,color .25s ease,background-color .3s ease}
+nav button:active,[role="tab"]:active{transform:scale(.97)}
+nav button[aria-selected="true"],nav button[aria-current="page"],
+nav [role="radio"][aria-checked="true"],[role="tab"][aria-selected="true"]{
+  box-shadow:0 0 16px -2px rgba(8,145,178,.55);animation:kp-tab-pop .45s var(--kp-spring)}
+@keyframes kp-tab-pop{0%{transform:scale(.85)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+/* Page transition bundle ka ViewTransition hai (dohra transition khatam). */
+/* --- Switch / toggle spring --- */
+[role="switch"]{transition:background-color .3s ease,box-shadow .3s ease,transform .22s var(--kp-spring)}
+[role="switch"]:active{transform:scale(.97)}
+[role="switch"][aria-checked="true"]{box-shadow:0 0 14px -2px rgba(8,145,178,.65)}
+/* --- Progress wave + glow --- */
+[role="progressbar"]{overflow:hidden;border-radius:999px;
+  box-shadow:inset 0 1px 3px rgba(15,23,42,.18)}
+[role="progressbar"]>*{position:relative;overflow:hidden;transition:width .15s var(--kp-ease);
+  box-shadow:0 0 16px rgba(8,145,178,.65)}
+[role="progressbar"]>*::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);
+  transform:translateX(-100%);animation:kp-progress-wave 1.4s linear infinite}
+@keyframes kp-progress-wave{to{transform:translateX(100%)}}
+/* --- Load shimmer / skeleton --- */
+[aria-busy="true"]{position:relative;overflow:hidden}
+[aria-busy="true"]::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.35) 50%,transparent 60%);
+  transform:translateX(-120%);animation:kp-shimmer 1.5s ease-in-out infinite}
+@keyframes kp-shimmer{to{transform:translateX(120%)}}
+/* --- Dialog / sheet / toast spring --- */
+[role="dialog"],dialog[open]{animation:kp-dialog-in .45s var(--kp-spring) both;
+  box-shadow:0 0 0 1px rgba(8,145,178,.20),0 24px 60px -18px rgba(15,23,42,.45)}
+@keyframes kp-dialog-in{from{opacity:0;transform:translateY(26px) scale(.96)}to{opacity:1;transform:none}}
+/* --- Typography motion --- */
+h1,h2,.kamaal-title{animation:kp-title-in .7s var(--kp-ease) both}
+@keyframes kp-title-in{from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:none}}
+/* --- Inputs focus glow --- */
+:focus-visible{outline:2px solid var(--kp-accent);outline-offset:2px;border-radius:8px}
+input,textarea,select{transition:box-shadow .3s ease,border-color .3s ease,transform .22s var(--kp-spring)}
+input:focus,textarea:focus,select:focus{box-shadow:0 0 0 4px rgba(8,145,178,.22),0 0 18px -4px rgba(8,145,178,.5)}
+/* --- Video preview depth --- */
+video{border-radius:18px;box-shadow:0 0 0 1px rgba(8,145,178,.25),0 18px 40px -16px rgba(15,23,42,.5);
+  transition:transform .45s var(--kp-spring),box-shadow .45s ease}
+@media(hover:hover) and (pointer:fine){video:hover{transform:scale(1.012)}}
+/* --- Header depth, scroll par shadow (JS .kp-scrolled) --- */
+header{transition:box-shadow .35s ease,background-color .35s ease;
+  box-shadow:0 1px 0 rgba(8,145,178,.14),0 10px 28px -18px rgba(15,23,42,.3)}
+header.kp-scrolled{box-shadow:0 1px 0 rgba(8,145,178,.25),0 16px 36px -16px rgba(8,145,178,.4)}
+/* --- Dropdown/menu entrance --- */
+[role="menu"],[role="listbox"]{animation:kp-dialog-in .35s var(--kp-spring) both;
+  box-shadow:0 0 0 1px rgba(8,145,178,.18),0 20px 48px -16px rgba(15,23,42,.4)}
+[role="option"],[role="menuitem"]{transition:background-color .2s ease,transform .2s var(--kp-spring)}
+[role="option"]:active,[role="menuitem"]:active{transform:scale(.97)}
+@media(hover:hover){::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:rgba(8,145,178,.45);border-radius:999px;border:2px solid transparent;background-clip:content-box}
+::-webkit-scrollbar-track{background:transparent}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .kp-reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+<script id="kamaal-premium29-haptic">
+/* Motion nizam JS: haptic, scroll reveal, page transition, header scroll shadow.
+   Sirf visual hai, kaam nahi badalta. Reduced-motion par band. */
+(function(){try{
+  var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function hapticsOn(){try{var p=JSON.parse(localStorage.getItem('kamaal_v2_prefs')||'{}');
+    return p.hapticsEnabled!==false&&p.haptics!==false}catch(_){return true}}
+  if('vibrate' in navigator&&!reduced){
+    document.addEventListener('click',function(e){
+      if(!hapticsOn())return;
+      var t=e.target&&e.target.closest?e.target.closest('button,[role="button"],[role="tab"],[role="switch"]'):null;
+      if(t&&!t.disabled){try{navigator.vibrate(10)}catch(_){}}
+    },{passive:true,capture:true});
+  }
+  if(reduced)return;
+  var SEL='.ios-glass-card,.bg-panel,[data-glass-host],video';
+  var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){
+    es.forEach(function(en){if(en.isIntersecting){var el=en.target;el.classList.add('kp-in');
+      setTimeout(function(){el.style.transitionDelay=''},700);io.unobserve(el)}})
+  },{threshold:0,rootMargin:'0px 0px -4% 0px'}):null;
+  function arm(root){
+    if(!io||!root.querySelectorAll)return;
+    var list=[];
+    if(root.nodeType===1&&root.matches&&root.matches(SEL))list.push(root);
+    root.querySelectorAll(SEL).forEach(function(el){list.push(el)});
+    list.forEach(function(el,i){
+      if(el.classList.contains('kp-reveal')||el.classList.contains('kp-in'))return;
+      el.classList.add('kp-reveal');
+      el.style.transitionDelay=Math.min(i%6,5)*60+'ms';
+      io.observe(el);
+    });
+  }
+  function boot(){arm(document);
+    if('MutationObserver' in window){
+      var mo=new MutationObserver(function(ms){ms.forEach(function(m){
+        m.addedNodes&&m.addedNodes.forEach(function(n){if(n.nodeType===1)arm(n)})})});
+      mo.observe(document.body,{childList:true,subtree:true});
+    }
+    var scrollTick=false;
+    var onScroll=function(){scrollTick=false;
+      var hd=document.querySelector('header');
+      if(hd)hd.classList.toggle('kp-scrolled',window.scrollY>24);
+    };
+    window.addEventListener('scroll',function(){
+      if(!scrollTick){scrollTick=true;requestAnimationFrame(onScroll)}
+    },{passive:true});onScroll();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+}catch(_){}})();
+</script>
+<style id="kamaal-details29b">
+/* Chhoti chhoti details 2026-12-29b (Mozammil order) + header overlap fix.
+   Wajah: sticky header ka apna background nahi tha, sirf andar wala pill glass
+   tha aur doosri row (Pro Launcher / Simple-Pro) bilkul transparent thi, is
+   liye scroll par content header ke peeche se saaf dikh kar overlap lagta tha.
+   Fix: header ko solid-ish frosted backdrop + neeche hairline, taake peeche
+   wala content kabhi text ke upar na charhe. Design/tiers/credits waisay hi. */
+header{padding-bottom:.5rem;border-bottom:1px solid rgba(8,145,178,.16);
+  background:var(--kp-header-bg);
+  backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4)}
+/* --- Numbers hamesha saaf, hilte nahi --- */
+body{font-variant-numeric:tabular-nums;text-rendering:optimizeLegibility;
+  -webkit-tap-highlight-color:transparent}
+/* --- Chhoti labels / headings polish --- */
+h1,h2,h3{letter-spacing:-.01em;text-wrap:balance}
+p{text-wrap:pretty}
+/* --- Badge polish: halki ring + saans --- */
+[class*="badge"],[class*="Badge"]{box-shadow:inset 0 0 0 1px rgba(8,145,178,.25),0 2px 8px -4px rgba(8,145,178,.5)}
+/* --- Icon alignment har button mein --- */
+button svg,[role="button"] svg,a svg{flex:none;vertical-align:-.12em}
+/* --- Inputs touch size saaf (switch/radio ka size nahi chherna) --- */
+select,input[type="text"],input[type="password"],input[type="email"],textarea{min-height:44px}
+input::placeholder,textarea::placeholder{color:var(--kp-faint);opacity:1}
+/* --- Dropdown: chevron ki jagah, text kata nahi --- */
+select{padding-right:2.4rem;text-overflow:ellipsis}
+/* --- Toggle knob depth --- */
+[role="switch"]>*{box-shadow:0 2px 6px rgba(15,23,42,.28),inset 0 1px 0 rgba(255,255,255,.8)}
+[role="switch"][aria-checked="false"]{box-shadow:inset 0 1px 3px rgba(15,23,42,.18)}
+/* --- Nav active chhota dot --- */
+nav button[aria-selected="true"],nav button[aria-current="page"],nav [role="radio"][aria-checked="true"]{position:relative}
+nav button[aria-selected="true"]::before,nav button[aria-current="page"]::before,nav [role="radio"][aria-checked="true"]::before{
+  content:"";position:absolute;left:50%;bottom:3px;width:4px;height:4px;border-radius:999px;
+  background:currentColor;transform:translateX(-50%);opacity:.9}
+/* --- Card ke andar hairline divider jahan border-dashed empty area hai --- */
+[class*="border-dashed"]{border-color:rgba(8,145,178,.35)!important;
+  background-image:radial-gradient(rgba(8,145,178,.07) 1px,transparent 1px);
+  background-size:14px 14px;transition:border-color .3s ease,background-color .3s ease}
+body.kp-dragging [class*="border-dashed"]{border-color:rgba(8,145,178,.85)!important;
+  background-color:rgba(8,145,178,.08)}
+/* --- Scroll progress hairline (JS width) --- */
+#kp-scroll-line{position:fixed;top:var(--kp-safe-top);left:0;height:2px;width:100%;z-index:60;pointer-events:none;
+  background:linear-gradient(90deg,var(--kp-accent),var(--kp-accent2));
+  box-shadow:0 0 8px rgba(8,145,178,.7);transform:scaleX(0);transform-origin:0 50%;
+  transition:transform .12s linear}
+/* --- Disabled saaf, cursor sahi --- */
+button:disabled,[aria-disabled="true"]{cursor:not-allowed;filter:saturate(.55)}
+a,button,[role="button"],[role="tab"],[role="switch"],select{cursor:pointer}
+@media (prefers-reduced-motion:reduce){#kp-scroll-line{transition:none}}
+</style>
+<style id="kamaal-adaptive31">
+/* Phase 2/3 + modern look (shell 3.1.0-adaptive): capability se chalta
+   hai (html data-cap-* session33 lagata hai), browser naam se nahi.
+   Light+Pro Glass pehchan wahi, band cheezain wapas nahi. */
+/* --- Backdrop na mile to solid glass: text hamesha parha jaye --- */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .ios-glass-card,.bg-panel,nav.fixed,header,[role="dialog"],dialog{
+    background:var(--kp-surface-solid)!important;backdrop-filter:none!important;
+    -webkit-backdrop-filter:none!important}}
+html[data-cap-backdrop="no"] .ios-glass-card,html[data-cap-backdrop="no"] .bg-panel,
+html[data-cap-backdrop="no"] nav.fixed,html[data-cap-backdrop="no"] header,
+html[data-cap-backdrop="no"] [role="dialog"],html[data-cap-backdrop="no"] dialog{
+  background:var(--kp-surface-solid)!important;backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important}
+/* --- Contrast: faint/muted token se (purani halki grey se gehra) --- */
+.text-muted{color:var(--kp-muted)!important}
+.text-soft{color:var(--kp-soft)}
+/* --- Card hierarchy: aik radius, token shadow --- */
+.ios-glass-card{border-radius:var(--kp-radius-card)}
+/* --- Floating dock: asal pill nav.fixed ke andar hai --- */
+nav:not(.fixed){backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
+nav.fixed{box-shadow:none}
+nav.fixed>*{border:1px solid var(--kp-glass-border);border-radius:var(--kp-radius-pill);
+  box-shadow:var(--kp-shadow-dock)}
+nav.fixed [role="radio"]{min-height:48px}
+/* --- Primary button wazeh --- */
+button[class*="007aff"],button[class*="0a84ff"]{
+  box-shadow:var(--kp-shadow-primary);font-weight:700}
+/* --- Focus ring har jagah (keyboard) --- */
+:focus-visible{outline:2px solid var(--kp-accent);outline-offset:2px;
+  box-shadow:var(--kp-focus-ring)}
+/* --- Touch target 44px (switch ka size nahi chherna) --- */
+@media(pointer:coarse){
+  button,[role="button"],[role="tab"],[role="radio"]{min-height:var(--kp-touch)}
+  input,textarea,select{font-size:max(16px,1em)}}
+/* Hover na ho to chipka hua hover transform band */
+html[data-cap-hover="no"] button:hover,html[data-cap-hover="no"] [role="button"]:hover,
+html[data-cap-hover="no"] .ios-glass-card:hover,html[data-cap-hover="no"] .bg-panel:hover{
+  transform:none}
+/* --- Keyboard: dialog visualViewport unchai ke andar, input dock se upar --- */
+dialog,[role="dialog"]{max-height:calc(var(--kp-vv-h,100dvh) - var(--kp-safe-top)
+  - var(--kp-safe-bottom) - 24px)}
+input,textarea,select{scroll-margin-bottom:calc(var(--kp-dock-h) + var(--kp-safe-bottom) + 20px);
+  scroll-margin-top:calc(var(--kp-safe-top) + 84px)}
+html[data-kb-open="1"] #kp-scroll-line{display:none}
+dialog::backdrop{background:rgba(15,23,42,.45);backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  dialog::backdrop{background:rgba(15,23,42,.62)}}
+/* --- color-mix/:has jahan mile, warna upar wala fallback hi chalega --- */
+html[data-cap-colormix="yes"] ::selection{
+  background:color-mix(in srgb,var(--kp-accent) 32%,transparent)}
+html[data-cap-has="yes"] .ios-glass-card:has([role="progressbar"]),
+html[data-cap-has="yes"] .bg-panel:has([role="progressbar"]){
+  border-color:var(--kp-accent)!important}
+/* --- Desktop saans: column 1200 se zyada na phailay, kinare saaf --- */
+@media(min-width:1024px){
+  #root>.relative{max-width:1200px;margin-inline:auto;width:100%}
+  header{border-radius:0 0 var(--kp-radius-card) var(--kp-radius-card)}}
+@media(min-width:1280px){#root>.relative{max-width:1240px}}
+/* --- Glass Highlight slider consumer: bundle --kp-glass-highlight
+   (0.2-1.0) set karta hai, default .64. Cards/header/dock ki specular
+   top highlight is se chalti hai; static value hai, animation nahi,
+   is liye reduced-motion par bhi yahi rehti hai. Light default .64
+   purani .65 inset ke barabar, dark mein .25 scale = purani .16. --- */
+.ios-glass-card,.bg-panel{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,var(--kp-glass-highlight,.64)),
+    inset 0 -1px 0 rgba(15,23,42,.05),0 0 0 1px rgba(8,145,178,.06),
+    0 2px 4px rgba(15,23,42,.06),0 16px 36px -14px rgba(8,145,178,.35),
+    0 10px 28px -12px rgba(15,23,42,.22)}
+.dark .ios-glass-card,.dark .bg-panel{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,calc(var(--kp-glass-highlight,.64)*.25)),
+    inset 0 -1px 0 rgba(0,0,0,.4),0 0 18px -4px rgba(8,145,178,.45),
+    0 18px 38px -14px rgba(0,0,0,.65)}
+header{box-shadow:inset 0 1px 0 rgba(255,255,255,var(--kp-glass-highlight,.64)),
+  0 1px 0 rgba(8,145,178,.14),0 10px 28px -18px rgba(15,23,42,.3)}
+header.kp-scrolled{box-shadow:inset 0 1px 0 rgba(255,255,255,var(--kp-glass-highlight,.64)),
+  0 1px 0 rgba(8,145,178,.25),0 16px 36px -16px rgba(8,145,178,.4)}
+.dark header,.dark header.kp-scrolled{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,calc(var(--kp-glass-highlight,.64)*.25)),
+    0 1px 0 rgba(8,145,178,.25),0 16px 36px -16px rgba(8,145,178,.4)}
+nav.fixed>*{box-shadow:0 18px 40px -14px rgba(15,23,42,.38),
+  0 4px 14px -6px rgba(8,145,178,.35),
+  inset 0 1px 0 rgba(255,255,255,var(--kp-glass-highlight,.64))}
+.dark nav.fixed>*{box-shadow:0 18px 40px -14px rgba(0,0,0,.7),
+  0 4px 14px -6px rgba(8,145,178,.45),
+  inset 0 1px 0 rgba(255,255,255,calc(var(--kp-glass-highlight,.64)*.25))}
+</style>
+<script id="kamaal-details29b-js">
+/* Chhoti details JS: scroll hairline + drag par dropzone glow. Sirf visual. */
+(function(){function boot(){try{
+  var line=document.createElement('div');line.id='kp-scroll-line';
+  line.setAttribute('aria-hidden','true');document.body.appendChild(line);
+  var tick=false;
+  function upd(){tick=false;var h=document.documentElement;
+    var max=h.scrollHeight-h.clientHeight;
+    line.style.transform='scaleX('+(max>0?Math.min(1,window.scrollY/max):0)+')';}
+  window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});
+  window.addEventListener('resize',upd,{passive:true});upd();
+  var depth=0;
+  document.addEventListener('dragenter',function(e){depth++;document.body.classList.add('kp-dragging')});
+  document.addEventListener('dragleave',function(e){depth=Math.max(0,depth-1);
+    if(!depth)document.body.classList.remove('kp-dragging')});
+  document.addEventListener('drop',function(){depth=0;document.body.classList.remove('kp-dragging')});
+}catch(_){}}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+})();
+</script>
+<style id="kamaal-fix0101">
+/* FIX 2027-01-01 (Mozammil 7 phone screenshots): asal wajah shell ki
+   apni CSS thi — pointer:coarse par har button min-height:44 ne
+   segmented radio (design h-7) aur liquid-glass switch (design
+   50x22, canvas andar) ko phula kar gol/oval bana diya, sweep
+   overflow:hidden ne glass canvas kaat diya. iOS HIG: control
+   dikhne mein chhota ho sakta hai, tap area 44 rakho (padding/
+   container se), visual size design wala. Contrast WCAG AA 4.5:1. */
+
+/* --- 1) Segmented control: design size wapas, selected wazeh --- */
+[data-slot="segmented-control"]{max-width:100%;flex-wrap:wrap;border-radius:22px!important}
+[data-slot="segmented-control-item"]{
+  min-height:32px!important;height:32px;padding-inline:11px;
+  font-size:12.5px;line-height:1;overflow:visible!important}
+[data-slot="segmented-control-item"]::after{display:none!important}
+[data-slot="segmented-control-item"][aria-checked="true"]{color:#0f172a;font-weight:700}
+[data-slot="segmented-control-item"][aria-checked="false"]{color:#475569}
+.dark [data-slot="segmented-control-item"][aria-checked="true"]{color:#0f172a}
+.dark [data-slot="segmented-control-item"][aria-checked="false"]{color:#cbd5e1}
+/* Rang walay selected pill (purple/blue/green) par safed text */
+[data-slot="segmented-control-item"]:has(>span[data-glass-highlight][class*="7C3AED"]),
+[data-slot="segmented-control-item"]:has(>span[data-glass-highlight][class*="007AFF"]),
+[data-slot="segmented-control-item"]:has(>span[data-glass-highlight][class*="007aff"]),
+[data-slot="segmented-control-item"]:has(>span[data-glass-highlight][class*="0A84FF"]),
+[data-slot="segmented-control-item"]:has(>span[data-glass-highlight][class*="0891b2"]),
+[data-slot="segmented-control-item"]:has(>span[data-glass-highlight][class*="0891B2"]),
+[data-slot="segmented-control-item"]:has(>span[data-glass-highlight][class*="16A34A"]){
+  color:#fff!important}
+/* Safed selected pill ko halki ring taake halke bg par wazeh dikhe */
+[data-slot="segmented-control-item"][aria-checked="true"]>span[data-glass-highlight]{
+  box-shadow:inset 0 0 0 1px rgba(8,145,178,.35),0 2px 8px -2px rgba(15,23,42,.25)}
+
+/* --- 2) Toggle switch: design size, canvas kata nahi, text se takrao nahi --- */
+[role="switch"]{min-height:0!important;overflow:visible!important;flex:none}
+[role="switch"]::after{display:none!important}
+/* Tap area 44: row ki padding se, visual track design wala */
+[role="switch"]{margin-block:6px}
+
+/* --- 3) Glass canvas walay button: sweep clip band --- */
+button:has(>canvas){overflow:visible!important}
+button:has(>canvas)::after{display:none!important}
+/* Segmented glass canvas header/dock ke upar na charhe */
+[data-slot="segmented-control"]>canvas{z-index:1!important}
+[data-slot="segmented-control"].kp-reveal{opacity:1!important;transform:none!important;transition:none!important}
+
+/* --- 4) Header compact, title kata nahi, overlap nahi --- */
+header{z-index:40;background:var(--kp-header-bg)}
+html{scroll-padding-top:148px;scroll-padding-bottom:104px}
+@media(max-width:640px){
+  header{padding-inline:10px}
+  header h1,header [class*="title"]{font-size:15px!important;white-space:nowrap}
+}
+header button{min-height:40px}
+header [data-slot="segmented-control-item"]{min-height:32px!important;height:32px}
+
+/* --- 5) Dock: solid-ish glass, text hamesha parha jaye --- */
+nav.fixed{z-index:40}
+nav.fixed>*{background:rgba(247,249,252,.94)!important;
+  backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4)}
+.dark nav.fixed>*{background:rgba(15,22,34,.94)!important}
+nav.fixed [role="radio"]{min-height:52px!important;height:52px;color:#334155;
+  font-size:12px;font-weight:600;overflow:visible!important}
+nav.fixed [role="radio"]::after{display:none!important}
+.dark nav.fixed [role="radio"]{color:#cbd5e1}
+nav.fixed [role="radio"][aria-checked="true"]{color:#fff!important;font-weight:700}
+nav.fixed [role="radio"][aria-checked="true"] svg{color:#fff!important}
+nav.fixed [role="radio"][aria-checked="true"] *{color:#fff!important}
+
+/* --- 6) Aam button: selected/primary contrast, text kata nahi --- */
+button{overflow:hidden}
+button[class*="007aff"],button[class*="007AFF"],button[class*="0a84ff"],button[class*="0A84FF"]{
+  color:#fff!important}
+@media(max-width:480px){button{white-space:nowrap}}
+
+/* --- 7) Slider hamesha dikhe (Simple mein bhi), value saaf --- */
+input[type="range"]{opacity:1!important;visibility:visible!important;min-height:32px}
+[role="slider"]{opacity:1!important;visibility:visible!important}
+
+/* --- 8) Card/header ke neeche kata na lage: reveal sirf opacity --- */
+.kp-reveal{transform:translateY(10px)}
+
+/* --- 9) Chips (Classic/Cyan Prism/Anime Pond/Comfortable waghera):
+   selected gehra neela + safed text, unselected saaf kinara --- */
+.drg--chips .drg__item{border:1px solid rgba(8,145,178,.30);background:rgba(255,255,255,.65);min-height:38px}
+.dark .drg--chips .drg__item{background:rgba(15,23,42,.55)}
+.drg--chips .drg__item .drg__label{color:#1e293b;font-weight:600}
+.dark .drg--chips .drg__item .drg__label{color:#e2e8f0}
+.drg--chips .drg__item.is-selected{background:#0369a1!important;border-color:#0369a1;
+  box-shadow:0 6px 16px -6px rgba(3,105,161,.65)}
+.drg--chips .drg__item.is-selected .drg__label{color:#fff!important;font-weight:700}
+.drg--cards .drg__item.is-selected{background:#0369a1!important}
+.drg--cards .drg__item.is-selected :is(.drg__label,.drg__desc,.drg__meta){color:#fff!important}
+/* --- 10) Glass Highlight slider: track/value hamesha dikhe --- */
+.lsl__rail{background:linear-gradient(90deg,#0891b2 calc(var(--lsl-fill,0)*100%),rgba(100,116,139,.35) 0)!important;
+  height:8px;border-radius:999px}
+.lsl__label{color:var(--kp-ink)!important;font-weight:700}
+.lsl__readout{color:#0369a1!important;font-weight:800;font-size:14px}
+.dark .lsl__readout{color:#38bdf8!important}
+.lsl__mark{background:rgba(255,255,255,.85)!important}
+/* --- 11) Simple walay switch (gst) + aam switch size --- */
+.gst-switch{min-height:0!important;overflow:visible!important}
+.gst-switch::after{box-shadow:0 2px 6px rgba(15,23,42,.35)}
+.gst-root{gap:10px;flex-wrap:wrap}
+.gst-label{color:var(--kp-ink)!important}
+/* --- 12) Duplicate Simple/Pro (Theme card) + Patch button row --- */
+.kp-dup-look{display:none!important}
+.kp-btn-row{flex-wrap:wrap!important}
+.kp-btn-row>button{flex:1 1 158px;min-width:0;font-size:13px;padding-inline:10px}
+/* --- 13) Primary button gehra, safed text wazeh (Buy Credits/Pick Video) --- */
+button[class*="007aff"],button[class*="007AFF"],button[class*="0a84ff"],button[class*="0A84FF"]{
+  background-color:#0067d8!important;color:#fff!important;font-weight:700}
+/* --- 14) Header title/Guest compact (kata nahi) --- */
+@media(max-width:640px){
+  header .dp__trigger{min-height:40px}
+  header button{padding-inline:10px}
+}
+/* --- 15) iPhone/PC app feel: safe-area + column saans --- */
+@media(max-width:640px){
+  nav.fixed{padding-inline:max(12px,var(--kp-safe-left)) max(12px,var(--kp-safe-right))}
+}
+
+/* --- 16) Simple switch rang wazeh (on hara, off grey, knob safed) --- */
+.gst-switch{background:#cbd5e1!important;box-shadow:inset 0 0 0 1px rgba(15,23,42,.15)!important}
+.gst-switch[aria-checked="true"]{background:#16a34a!important}
+.gst-switch::after{width:22px!important;height:22px!important;top:3px!important;left:3px!important;
+  background:#fff!important;box-shadow:0 2px 6px rgba(15,23,42,.35)}
+.gst-switch[aria-checked="true"]::after{transform:translateX(22px)!important;background:#fff!important}
+select{height:46px;white-space:nowrap}
+.lstage.gst{display:block;width:100%}.gst-root{display:flex;align-items:center}
+.pgb--prominent .pgb__btn{background:#0067d8!important;color:#fff!important;border-radius:999px}
+.pgb--prominent .pgb__btn *{color:#fff!important}
+.kp-slider-value{color:#0369a1;font-weight:800;font-size:14px;font-variant-numeric:tabular-nums}
+.dark .kp-slider-value{color:#38bdf8}
+</style>
+</head>
   <body>
     <div id="root"></div>
-    <script src="/assets/kamaal-zero01.js"></script>
   </body>
 </html>
