@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light" data-liquid-scheme="light" data-experience="pro" data-shell="3.2.7-nova03">
+<html lang="en" data-theme="light" data-liquid-scheme="light" data-experience="pro" data-shell="3.2.8-fix04">
   <head>
     <meta charset="UTF-8" />
     <meta
@@ -13,7 +13,7 @@
     />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="theme-color" content="#eceef2" />
-    <meta name="kamaal-shell" content="3.2.7-nova03" />
+    <meta name="kamaal-shell" content="3.2.8-fix04" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Kamaal" />
@@ -705,6 +705,16 @@ button::after,[role="button"]::after,.lq-button::after,.ios-glass-card::after{
   .kp-mag-in,[role="dialog"],dialog[open],[role="menu"],[role="listbox"],
   [role="status"],[role="alert"],[role="option"],[role="menuitem"]{animation:none!important}
   ::view-transition-old(root),::view-transition-new(root){animation:none!important}}
+
+/* FIX04 2027-01-02 Mozammil: Solid/Classic switch par corner mein ajeeb
+   nishan reh jata tha. Wajah glass lens canvas selected pill par kaala
+   smudge + magnet animation se segmented button opacity 0 par atakna.
+   Segmented/header glass canvas band, white pill asal indicator hai. */
+[data-glass-host] canvas{display:none!important}
+[data-slot="segmented-control"],[data-slot="segmented-control"].kp-mag-in{animation:none!important;transform:none!important;opacity:1!important}
+[data-slot="segmented-control"] button{opacity:1!important;animation:none!important;transform:none!important}
+[data-slot="segmented-control"] button>span:first-child{opacity:1!important}
+[data-glass-host]:hover{transform:none!important}
 </style>
 <script id="kamaal-magnet02-js">
 /* Magnet stagger JS: har element ko us ke group mein number (--kp-i),
